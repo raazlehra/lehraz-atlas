@@ -14,6 +14,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  worker-preflight-b14:
+    name: worker-preflight-b14 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install immutable published b14 in separate environment
+        shell: python
+        run: |
+          import hashlib, os, pathlib, subprocess, sys, tempfile, venv
+          root = pathlib.Path(tempfile.mkdtemp(prefix="atlas-b14-"))
+          subprocess.run([sys.executable, "-m", "pip", "download", "--no-deps", "--dest", str(root), "https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl"], check=True)
+          wheel = root / "repomind-2.0.0b14-py3-none-any.whl"
+          assert hashlib.sha256(wheel.read_bytes()).hexdigest() == "78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e"
+          venv.create(root / "venv", with_pip=True)
+          bins = root / "venv" / ("Scripts" if os.name == "nt" else "bin")
+          python = bins / ("python.exe" if os.name == "nt" else "python")
+          subprocess.run([str(python), "-m", "pip", "install", str(wheel), "pytest"], check=True)
+          atlas = bins / ("lehraz-atlas.exe" if os.name == "nt" else "lehraz-atlas")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write(f"ATLAS_EXE={atlas}\nPREFLIGHT_PYTHON={python}\n")
+      - name: Qualify installed b14 and worker boundaries
+        shell: python
+        run: |
+          import os, subprocess
+          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "-ra"], check=True)
+
   tests:
     name: tests (${{ matrix.python-version }})
     runs-on: ubuntu-latest

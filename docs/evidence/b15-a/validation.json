@@ -1,0 +1,647 @@
+{
+  "schema": "atlas.b15-a.validation.v1",
+  "base_main": "cda64a98514323b4b6902f6b8714e43dc783a503",
+  "branch": "codex/b15-a-worker-preflight",
+  "partner_patch": {
+    "git_apply_check_exit": 0,
+    "zip_sha256": "930a75ea744c16b5e1322a517e2692895b0d46edff131aeff7415aab3ae07a94",
+    "patch_sha256": "ec9538f9b099a69df156f048b462cfff0383c8c5132cd3c51395b65df0e15261"
+  },
+  "published_b14": {
+    "version": "2.0.0b14",
+    "wheel_sha256": "78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e",
+    "download_verified": true,
+    "url": "https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl",
+    "tag_object": "a5fed7c6812da47a15c0619dfff74106b892ada7",
+    "tag_commit": "256209b779a8c387d6a8a665271f66f3418439d4"
+  },
+  "school": {
+    "repository": "local School fee-roster qualification repository (origin: instances/school-c1-candidate)",
+    "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+    "tree": "b852a76d1e41dac3045e9142dc2cedee30e08648",
+    "selection": "Latest inspected revision with successful retained baseline-v2 qualification; later roster candidate failed qualification.",
+    "retained_baseline_tests": {
+      "sqlite_passed": 60,
+      "postgres_passed": 6,
+      "browser_passed": 11
+    },
+    "checkout": "Disposable sparse source/Python-synthetic-test allowlist; original unchanged.",
+    "target_code_executed": false,
+    "databases_accessed": false,
+    "windows_final_probe": {
+      "schema": "atlas.worker-preflight.v1",
+      "status": "PASS",
+      "provider_calls": 0,
+      "recommended_commands_executed": false,
+      "atlas_executable_sha256": "6f4a36c1f9c1d820e0f1faaa742c5254720518a0d677156db8cc1dc5f0aada7e",
+      "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+      "atlas_version": "2.0.0b14",
+      "index_action": "refresh",
+      "indexed_files": 39,
+      "context_json_bytes": 8249,
+      "source_found": true,
+      "test_impact_json_bytes": 38452,
+      "expected_test_count": 2,
+      "matched_test_count": 2,
+      "elapsed_ms": 10743
+    },
+    "linux_final_probe": {
+      "schema": "atlas.worker-preflight.v1",
+      "status": "PASS",
+      "provider_calls": 0,
+      "recommended_commands_executed": false,
+      "atlas_executable_sha256": "d79cc16247ca8964a88dea49b1a7ba73baf66e6864dcda30a39680bf7d54a30b",
+      "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+      "atlas_version": "2.0.0b14",
+      "index_action": "refresh",
+      "indexed_files": 39,
+      "context_json_bytes": 7956,
+      "source_found": true,
+      "test_impact_json_bytes": 38452,
+      "expected_test_count": 2,
+      "matched_test_count": 2,
+      "elapsed_ms": 2524
+    }
+  },
+  "tests": {
+    "windows_preflight": {
+      "tests": "28",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "97.822"
+    },
+    "linux_preflight_final": {
+      "passed": 28,
+      "elapsed_seconds": 19.03
+    },
+    "linux_full": {
+      "passed": 568,
+      "skipped": 5,
+      "failed": 0,
+      "errors": 0,
+      "elapsed_seconds": 58.23,
+      "skips": "Windows-only junction cases"
+    },
+    "windows_main_baseline": {
+      "tests": "545",
+      "failures": "17",
+      "errors": "4",
+      "skipped": "7",
+      "time": "200.435"
+    },
+    "windows_full_final": {
+      "tests": "573",
+      "failures": "17",
+      "errors": "4",
+      "skipped": "9",
+      "time": "485.089"
+    },
+    "windows_baseline_comparison": {
+      "same_failure_names": true,
+      "same_error_names": true,
+      "new_skips": [
+        "test_parent_junction_or_symlink_is_rejected",
+        "test_rejects_linked_index_sidecar"
+      ]
+    },
+    "ruff": "PASS (whole project, Windows and Linux)",
+    "mypy": "PASS (42 package source files, Windows and Linux)",
+    "git_diff_check": "PASS"
+  },
+  "benchmarks": {
+    "windows": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+      "ground_truth": {
+        "source": "backend/app/services/fees.py",
+        "direct_import_tests": [
+          "backend/tests/test_fee_integrity.py",
+          "backend/tests/test_fee_postgres_concurrency.py"
+        ]
+      },
+      "preflight": [
+        {
+          "schema": "atlas.worker-preflight.v1",
+          "status": "PASS",
+          "provider_calls": 0,
+          "recommended_commands_executed": false,
+          "atlas_executable_sha256": "6f4a36c1f9c1d820e0f1faaa742c5254720518a0d677156db8cc1dc5f0aada7e",
+          "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+          "atlas_version": "2.0.0b14",
+          "index_action": "init",
+          "indexed_files": 39,
+          "context_json_bytes": 8249,
+          "source_found": true,
+          "test_impact_json_bytes": 38452,
+          "expected_test_count": 2,
+          "matched_test_count": 2,
+          "elapsed_ms": 19731
+        },
+        {
+          "schema": "atlas.worker-preflight.v1",
+          "status": "PASS",
+          "provider_calls": 0,
+          "recommended_commands_executed": false,
+          "atlas_executable_sha256": "6f4a36c1f9c1d820e0f1faaa742c5254720518a0d677156db8cc1dc5f0aada7e",
+          "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+          "atlas_version": "2.0.0b14",
+          "index_action": "refresh",
+          "indexed_files": 39,
+          "context_json_bytes": 8249,
+          "source_found": true,
+          "test_impact_json_bytes": 38452,
+          "expected_test_count": 2,
+          "matched_test_count": 2,
+          "elapsed_ms": 22397
+        }
+      ],
+      "summary": {
+        "atlas": {
+          "runs": 5,
+          "median_latency_ms": 3248.734,
+          "raw_response_bytes": 46701,
+          "selection_handoff_bytes": 347,
+          "source_recall": 1,
+          "test_recall": 1.0,
+          "source_precision_against_declared_set": 0.14285714285714285,
+          "test_precision_against_declared_set": 1.0
+        },
+        "git": {
+          "runs": 5,
+          "median_latency_ms": 501.406,
+          "raw_response_bytes": 112,
+          "selection_handoff_bytes": 145,
+          "source_recall": 1,
+          "test_recall": 1.0,
+          "source_precision_against_declared_set": 1.0,
+          "test_precision_against_declared_set": 1.0
+        }
+      },
+      "measurements": {
+        "atlas": [
+          {
+            "latency_ms": 4337.08,
+            "context_ms": 2520.88,
+            "test_impact_ms": 1816.2,
+            "raw_response_bytes": 46701,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 3248.734,
+            "context_ms": 1681.309,
+            "test_impact_ms": 1567.425,
+            "raw_response_bytes": 46701,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 4438.686,
+            "context_ms": 2201.044,
+            "test_impact_ms": 2237.642,
+            "raw_response_bytes": 46701,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 3215.3999999999996,
+            "context_ms": 1868.655,
+            "test_impact_ms": 1346.745,
+            "raw_response_bytes": 46701,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 2913.434,
+            "context_ms": 1338.961,
+            "test_impact_ms": 1574.473,
+            "raw_response_bytes": 46701,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          }
+        ],
+        "git": [
+          {
+            "latency_ms": 524.201,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 579.645,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 501.406,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 407.273,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 419.276,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          }
+        ]
+      },
+      "limitations": [
+        "One prompted source and two direct-import tests; no coverage claim.",
+        "Git receives exact symbol/import search terms; Atlas returns richer evidence.",
+        "Wall latency includes CLI startup; byte counts are not provider token or quota savings.",
+        "Five warm runs per method; cold initialization is measured separately."
+      ]
+    },
+    "linux": {
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+      "ground_truth": {
+        "source": "backend/app/services/fees.py",
+        "direct_import_tests": [
+          "backend/tests/test_fee_integrity.py",
+          "backend/tests/test_fee_postgres_concurrency.py"
+        ]
+      },
+      "preflight": [
+        {
+          "schema": "atlas.worker-preflight.v1",
+          "status": "PASS",
+          "provider_calls": 0,
+          "recommended_commands_executed": false,
+          "atlas_executable_sha256": "d79cc16247ca8964a88dea49b1a7ba73baf66e6864dcda30a39680bf7d54a30b",
+          "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+          "atlas_version": "2.0.0b14",
+          "index_action": "init",
+          "indexed_files": 39,
+          "context_json_bytes": 7956,
+          "source_found": true,
+          "test_impact_json_bytes": 38452,
+          "expected_test_count": 2,
+          "matched_test_count": 2,
+          "elapsed_ms": 3714
+        },
+        {
+          "schema": "atlas.worker-preflight.v1",
+          "status": "PASS",
+          "provider_calls": 0,
+          "recommended_commands_executed": false,
+          "atlas_executable_sha256": "d79cc16247ca8964a88dea49b1a7ba73baf66e6864dcda30a39680bf7d54a30b",
+          "commit": "3ed9a5cc08e719c293234bc4a8d4f8c7aeb45fd0",
+          "atlas_version": "2.0.0b14",
+          "index_action": "refresh",
+          "indexed_files": 39,
+          "context_json_bytes": 7956,
+          "source_found": true,
+          "test_impact_json_bytes": 38452,
+          "expected_test_count": 2,
+          "matched_test_count": 2,
+          "elapsed_ms": 2644
+        }
+      ],
+      "summary": {
+        "atlas": {
+          "runs": 5,
+          "median_latency_ms": 1191.1879999999999,
+          "raw_response_bytes": 46408,
+          "selection_handoff_bytes": 347,
+          "source_recall": 1,
+          "test_recall": 1.0,
+          "source_precision_against_declared_set": 0.14285714285714285,
+          "test_precision_against_declared_set": 1.0
+        },
+        "git": {
+          "runs": 5,
+          "median_latency_ms": 20.897,
+          "raw_response_bytes": 112,
+          "selection_handoff_bytes": 145,
+          "source_recall": 1,
+          "test_recall": 1.0,
+          "source_precision_against_declared_set": 1.0,
+          "test_precision_against_declared_set": 1.0
+        }
+      },
+      "measurements": {
+        "atlas": [
+          {
+            "latency_ms": 1090.384,
+            "context_ms": 538.676,
+            "test_impact_ms": 551.708,
+            "raw_response_bytes": 46408,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 1191.1879999999999,
+            "context_ms": 684.012,
+            "test_impact_ms": 507.176,
+            "raw_response_bytes": 46408,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 1225.9810000000002,
+            "context_ms": 661.368,
+            "test_impact_ms": 564.613,
+            "raw_response_bytes": 46408,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 1144.8580000000002,
+            "context_ms": 637.864,
+            "test_impact_ms": 506.994,
+            "raw_response_bytes": 46408,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 1280.937,
+            "context_ms": 679.994,
+            "test_impact_ms": 600.943,
+            "raw_response_bytes": 46408,
+            "selection_handoff_bytes": 347,
+            "sources": [
+              "backend/app/models.py",
+              "backend/app/schemas.py",
+              "backend/app/services/fees.py",
+              "backend/app/services/notifications.py",
+              "backend/app/services/report_cards.py",
+              "backend/tests/e2e_server.py",
+              "backend/tests/fee_register_cases.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          }
+        ],
+        "git": [
+          {
+            "latency_ms": 33.868,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 26.192,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 18.904,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 19.868000000000002,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          },
+          {
+            "latency_ms": 20.897,
+            "raw_response_bytes": 112,
+            "selection_handoff_bytes": 145,
+            "sources": [
+              "backend/app/services/fees.py"
+            ],
+            "tests": [
+              "backend/tests/test_fee_integrity.py",
+              "backend/tests/test_fee_postgres_concurrency.py"
+            ]
+          }
+        ]
+      },
+      "limitations": [
+        "One prompted source and two direct-import tests; no coverage claim.",
+        "Git receives exact symbol/import search terms; Atlas returns richer evidence.",
+        "Wall latency includes CLI startup; byte counts are not provider token or quota savings.",
+        "Five warm runs per method; cold initialization is measured separately."
+      ]
+    }
+  },
+  "headroom": {
+    "baseline": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"session_duration_seconds\": 158197,\n  \"compressions\": 0,\n  \"retrievals\": 0,\n  \"total_input_tokens\": 0,\n  \"total_output_tokens\": 0,\n  \"total_tokens_saved\": 0,\n  \"savings_percent\": 0,\n  \"estimated_cost_saved_usd\": 0.0,\n  \"recent_events\": [],\n  \"proxy\": {\n    \"url\": \"http://127.0.0.1:1\",\n    \"status\": \"unreachable\",\n    \"error\": \"ConnectError: All connection attempts failed\",\n    \"warning\": \"Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed).\"\n  },\n  \"warning\": \"Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed).\"\n}"
+        }
+      ],
+      "isError": false
+    },
+    "aggregate_only_compression": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"compressed\": \"Aggregate benchmark measurements only; no source code or records. Windows: 5 warm runs each. Atlas median discovery latency 3248.734 ms, response 46701 bytes, file selection handoff 347 bytes. Git median 501.406 ms, response 112 bytes, handoff 145 bytes. Linux: Atlas median 1191.188 ms, response 46408 bytes, handoff 347 bytes; Git median 20.897 ms, response 112 bytes, handoff 145 bytes. Both retrieved the declared source and two direct-import tests (100% recall). Atlas returned seven source candidates (1/7 precision against the narrow declared source set); both had two of two declared tests. These are static single-task discovery measurements with CLI startup, not test coverage or provider token/quota savings. No model/provider calls occurred in the probes.\",\n  \"hash\": \"18a8cbb58805c5c6646d71c7\",\n  \"original_tokens\": 182,\n  \"compressed_tokens\": 182,\n  \"tokens_saved\": 0,\n  \"savings_percent\": 0.0,\n  \"transforms\": [\n    \"router:noop\"\n  ],\n  \"note\": \"Original stored with hash=18a8cbb58805c5c6646d71c7. Use mcp__headroom__headroom_retrieve to get full content later.\",\n  \"proxy\": {\n    \"url\": \"http://127.0.0.1:1\",\n    \"status\": \"unreachable\",\n    \"error\": \"ConnectError: All connection attempts failed\",\n    \"warning\": \"Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed).\"\n  },\n  \"warning\": \"Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed).\"\n}"
+        }
+      ],
+      "isError": false
+    },
+    "after": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"session_duration_seconds\": 159290,\n  \"compressions\": 1,\n  \"retrievals\": 0,\n  \"total_input_tokens\": 182,\n  \"total_output_tokens\": 182,\n  \"total_tokens_saved\": 0,\n  \"savings_percent\": 0.0,\n  \"estimated_cost_saved_usd\": 0.0,\n  \"recent_events\": [\n    {\n      \"type\": \"compress\",\n      \"input_tokens\": 182,\n      \"output_tokens\": 182,\n      \"savings_percent\": 0.0,\n      \"strategy\": \"router:noop\",\n      \"timestamp\": 1797187313.1515238,\n      \"pid\": 22104\n    }\n  ],\n  \"store\": {\n    \"entries\": 1,\n    \"max_entries\": 1000\n  },\n  \"proxy\": {\n    \"url\": \"http://127.0.0.1:1\",\n    \"status\": \"unreachable\",\n    \"error\": \"ConnectError: All connection attempts failed\",\n    \"warning\": \"Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed).\"\n  },\n  \"warning\": \"Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed).\"\n}"
+        }
+      ],
+      "isError": false
+    },
+    "full_source_compression": "Automatic approval review rejected a sensitive-source export; source was not compressed or uploaded."
+  },
+  "linux_images": {
+    "preflight": "sha256:8205ebc139d0c967c1a708f23bd95e5aaa58909e9d0c511c5b7f88c04ab2c926",
+    "regression": "sha256:f161627070819770bb678e27c3a0acbda193fdb2b5730ee4085a95705b895363",
+    "network": "none",
+    "read_only_root": true,
+    "capabilities_dropped": "ALL",
+    "security_opt": "no-new-privileges"
+  },
+  "preserved": [
+    "Published b14 assets/tag/version/compatibility interfaces",
+    "Original Atlas and School worktrees and project data",
+    "Engineering Loop controller"
+  ],
+  "limitations": [
+    "Single static discovery task, not product acceptance, coverage or provider savings.",
+    "Atlas raw evidence and Git file names are different content; report sizes separately.",
+    "Headroom proxy unreachable, aggregate compression no-op and zero tokens saved.",
+    "Full-source compression export was rejected; no such export was required to complete qualification.",
+    "Existing Windows full-suite failures require separate infrastructure diagnosis; use full baseline comparison.",
+    "Controller changes and transport/provider telemetry remain separate future work."
+  ]
+}

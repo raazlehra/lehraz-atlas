@@ -58,7 +58,7 @@ Security = "https://github.com/raazlehra/lehraz-atlas/security/advisories/new"
 include = ["repomind*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "scripts/test_atlas_worker_preflight.py"]
 norecursedirs = ["tests/fixtures"]
 pythonpath = ["."]
 addopts = "-q"
