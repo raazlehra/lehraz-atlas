@@ -1,0 +1,507 @@
+{
+  "schema": "atlas.b15-b-validation.v1",
+  "date": "2026-12-14",
+  "b15_a_closure": {
+    "pr": 25,
+    "validated_head": "a783d9800db9eacd6b58751216c9a77ea31ea045",
+    "merge": {
+      "sha": "3c849cdd23509deea07519776cd3072a08f5d135",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    "merge_method": "squash",
+    "merged_tree": "2b0fd34e3ea764bf67a51e58fd226a9a0b77c6da",
+    "validated_tree_same": true,
+    "post_merge_ci": {
+      "url": "https://github.com/raazlehra/lehraz-atlas/actions/runs/49340278247",
+      "jobs": [
+        {
+          "name": "windows-wheel-smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "tests (3.11)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "worker-preflight-b14 (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "tests (3.12)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "worker-preflight-b14 (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "quality",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "tests (3.13)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "controlled_check": "One corrected controlled child-environment run, tests and sandbox controls unchanged; initial wrong-CWD launcher discarded and aborted.",
+    "windows_certified": false
+  },
+  "local_tests": {
+    "windows_adapter": {
+      "passed": 18
+    },
+    "linux_full": {
+      "passed": 586,
+      "skipped": 5
+    },
+    "ruff": "PASS",
+    "mypy_package_modules": 42,
+    "windows_full_certified": false
+  },
+  "controlled_windows": {
+    "passed": 544,
+    "skipped": 9,
+    "failed": 18,
+    "errors": 4,
+    "interpretation": "Eight inherited Git configuration cascades cleared. Nine additional unchanged retrieval tests were denied fixture-index writes by the retained sandbox. No new product regression established; full Windows certification unavailable. Initial wrong-CWD attempt discarded."
+  },
+  "benchmarks": {
+    "windows": {
+      "schema": "atlas.worker-discovery-evaluation.v1",
+      "expected_evidence_sha256": "83ab0482a34b7859b2d6cbd1a0e851fb467676fac8a3c8b163a11a0c52782d95",
+      "expected_evidence_method": "Manually declared from authored synthetic source before adapter evaluation; direct tests plus named flow participants.",
+      "trials": 3,
+      "index_initialization": {
+        "lab": {
+          "ms": 1712.095,
+          "report": {
+            "index": "initialized",
+            "indexed_files": 10,
+            "parsed_files": 10,
+            "created": 10,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "parse_errors": 0,
+            "duration_seconds": 0.792,
+            "index_bytes": 147456
+          }
+        },
+        "shop": {
+          "ms": 1744.079,
+          "report": {
+            "index": "initialized",
+            "indexed_files": 25,
+            "parsed_files": 25,
+            "created": 25,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "parse_errors": 0,
+            "duration_seconds": 1.0114,
+            "index_bytes": 147456
+          }
+        }
+      },
+      "persistent_server_starts": {
+        "atlas": 1,
+        "hybrid": 1
+      },
+      "summary": {
+        "git": {
+          "requests": 36,
+          "blocked": 0,
+          "median_total_ms": 2958.3575,
+          "sum_total_ms": 114761.46,
+          "median_normalized_bytes": 832.5,
+          "mean_source_precision": 0.7111111111111111,
+          "mean_source_recall": 1.0,
+          "mean_test_precision": 0.6944444444444444,
+          "mean_test_recall": 0.875,
+          "useful_relationship_matches": 33,
+          "provider_input_tokens": null
+        },
+        "atlas": {
+          "requests": 36,
+          "blocked": 0,
+          "median_total_ms": 4490.686,
+          "sum_total_ms": 176769.537,
+          "median_normalized_bytes": 1314.5,
+          "mean_source_precision": 0.6472222222222223,
+          "mean_source_recall": 0.9305555555555556,
+          "mean_test_precision": 0.611111111111111,
+          "mean_test_recall": 1.0,
+          "useful_relationship_matches": 33,
+          "provider_input_tokens": null
+        },
+        "hybrid": {
+          "requests": 36,
+          "blocked": 0,
+          "median_total_ms": 4552.341,
+          "sum_total_ms": 168846.856,
+          "median_normalized_bytes": 1500.0,
+          "mean_source_precision": 0.6111111111111112,
+          "mean_source_recall": 0.9722222222222222,
+          "mean_test_precision": 0.4583333333333333,
+          "mean_test_recall": 1.0,
+          "useful_relationship_matches": 33,
+          "provider_input_tokens": null
+        }
+      },
+      "cli_comparison": [
+        {
+          "task_id": "t01",
+          "status": "PASS",
+          "atlas_calls": 8,
+          "raw_response_bytes": 20671,
+          "provider_input_tokens": null,
+          "elapsed_ms": 10727.392,
+          "handoff_bytes": 2980,
+          "estimated_context_tokens": 745,
+          "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+          "normalized_handoff_bytes": 1764
+        },
+        {
+          "task_id": "t02",
+          "status": "PASS",
+          "atlas_calls": 7,
+          "raw_response_bytes": 15382,
+          "provider_input_tokens": null,
+          "elapsed_ms": 7330.24,
+          "handoff_bytes": 1625,
+          "estimated_context_tokens": 407,
+          "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+          "normalized_handoff_bytes": 848
+        },
+        {
+          "task_id": "t03",
+          "status": "PASS",
+          "atlas_calls": 8,
+          "raw_response_bytes": 21756,
+          "provider_input_tokens": null,
+          "elapsed_ms": 8353.031,
+          "handoff_bytes": 3777,
+          "estimated_context_tokens": 945,
+          "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+          "normalized_handoff_bytes": 2335
+        }
+      ],
+      "limitations": [
+        "Static synthetic tasks, not production/human workflow or coverage.",
+        "Same normalized schema; different retrieved content is not equivalent evidence.",
+        "Common-evidence projection is byte-identical across all three methods; no byte savings claimed there.",
+        "Elapsed request time includes Git validation, local evidence writes and any lazy session startup.",
+        "Index setup is separate; all methods use unchanged source. Trials rotate method order.",
+        "Token estimates use UTF-8 bytes/4; no authorized provider transport, actual input tokens are null."
+      ]
+    },
+    "linux": {
+      "schema": "atlas.worker-discovery-evaluation.v1",
+      "expected_evidence_sha256": "83ab0482a34b7859b2d6cbd1a0e851fb467676fac8a3c8b163a11a0c52782d95",
+      "expected_evidence_method": "Manually declared from authored synthetic source before adapter evaluation; direct tests plus named flow participants.",
+      "trials": 3,
+      "index_initialization": {
+        "lab": {
+          "ms": 391.37,
+          "report": {
+            "index": "initialized",
+            "indexed_files": 10,
+            "parsed_files": 10,
+            "created": 10,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "parse_errors": 0,
+            "duration_seconds": 0.0627,
+            "index_bytes": 147456
+          }
+        },
+        "shop": {
+          "ms": 461.396,
+          "report": {
+            "index": "initialized",
+            "indexed_files": 25,
+            "parsed_files": 25,
+            "created": 25,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "parse_errors": 0,
+            "duration_seconds": 0.0995,
+            "index_bytes": 147456
+          }
+        }
+      },
+      "persistent_server_starts": {
+        "atlas": 1,
+        "hybrid": 1
+      },
+      "summary": {
+        "git": {
+          "requests": 36,
+          "blocked": 0,
+          "median_total_ms": 223.151,
+          "sum_total_ms": 8178.4220000000005,
+          "median_normalized_bytes": 832.5,
+          "mean_source_precision": 0.7111111111111111,
+          "mean_source_recall": 1.0,
+          "mean_test_precision": 0.6944444444444444,
+          "mean_test_recall": 0.875,
+          "useful_relationship_matches": 33,
+          "provider_input_tokens": null
+        },
+        "atlas": {
+          "requests": 36,
+          "blocked": 0,
+          "median_total_ms": 613.8105,
+          "sum_total_ms": 24661.996,
+          "median_normalized_bytes": 1314.5,
+          "mean_source_precision": 0.6472222222222223,
+          "mean_source_recall": 0.9305555555555556,
+          "mean_test_precision": 0.611111111111111,
+          "mean_test_recall": 1.0,
+          "useful_relationship_matches": 33,
+          "provider_input_tokens": null
+        },
+        "hybrid": {
+          "requests": 36,
+          "blocked": 0,
+          "median_total_ms": 574.3175,
+          "sum_total_ms": 21965.183,
+          "median_normalized_bytes": 1500.0,
+          "mean_source_precision": 0.6111111111111112,
+          "mean_source_recall": 0.9722222222222222,
+          "mean_test_precision": 0.4583333333333333,
+          "mean_test_recall": 1.0,
+          "useful_relationship_matches": 33,
+          "provider_input_tokens": null
+        }
+      },
+      "cli_comparison": [
+        {
+          "task_id": "t01",
+          "status": "PASS",
+          "atlas_calls": 8,
+          "raw_response_bytes": 20347,
+          "provider_input_tokens": null,
+          "elapsed_ms": 3767.629,
+          "handoff_bytes": 2944,
+          "estimated_context_tokens": 736,
+          "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+          "normalized_handoff_bytes": 1764
+        },
+        {
+          "task_id": "t02",
+          "status": "PASS",
+          "atlas_calls": 7,
+          "raw_response_bytes": 15094,
+          "provider_input_tokens": null,
+          "elapsed_ms": 3006.895,
+          "handoff_bytes": 1589,
+          "estimated_context_tokens": 398,
+          "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+          "normalized_handoff_bytes": 848
+        },
+        {
+          "task_id": "t03",
+          "status": "PASS",
+          "atlas_calls": 8,
+          "raw_response_bytes": 21432,
+          "provider_input_tokens": null,
+          "elapsed_ms": 4111.883,
+          "handoff_bytes": 3741,
+          "estimated_context_tokens": 936,
+          "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+          "normalized_handoff_bytes": 2335
+        }
+      ],
+      "limitations": [
+        "Static synthetic tasks, not production/human workflow or coverage.",
+        "Same normalized schema; different retrieved content is not equivalent evidence.",
+        "Common-evidence projection is byte-identical across all three methods; no byte savings claimed there.",
+        "Elapsed request time includes Git validation, local evidence writes and any lazy session startup.",
+        "Index setup is separate; all methods use unchanged source. Trials rotate method order.",
+        "Token estimates use UTF-8 bytes/4; no authorized provider transport, actual input tokens are null."
+      ]
+    }
+  },
+  "cli_mcp_evidence_equivalence": {
+    "windows": [
+      {
+        "task_id": "t01",
+        "equivalent_selected_entity_evidence": true,
+        "persistent_mcp_median_ms": 5592.148,
+        "cli_single_ms": 10727.392,
+        "observed_cli_over_mcp_ratio": 1.9182954385327426,
+        "cli_tool_processes": 8,
+        "mcp_trials": 3,
+        "cli_trials": 1
+      },
+      {
+        "task_id": "t02",
+        "equivalent_selected_entity_evidence": true,
+        "persistent_mcp_median_ms": 4242.951,
+        "cli_single_ms": 7330.24,
+        "observed_cli_over_mcp_ratio": 1.7276277760454928,
+        "cli_tool_processes": 7,
+        "mcp_trials": 3,
+        "cli_trials": 1
+      },
+      {
+        "task_id": "t03",
+        "equivalent_selected_entity_evidence": true,
+        "persistent_mcp_median_ms": 5348.99,
+        "cli_single_ms": 8353.031,
+        "observed_cli_over_mcp_ratio": 1.5616090140381644,
+        "cli_tool_processes": 8,
+        "mcp_trials": 3,
+        "cli_trials": 1
+      }
+    ],
+    "linux": [
+      {
+        "task_id": "t01",
+        "equivalent_selected_entity_evidence": true,
+        "persistent_mcp_median_ms": 743.243,
+        "cli_single_ms": 3767.629,
+        "observed_cli_over_mcp_ratio": 5.0691752226391635,
+        "cli_tool_processes": 8,
+        "mcp_trials": 3,
+        "cli_trials": 1
+      },
+      {
+        "task_id": "t02",
+        "equivalent_selected_entity_evidence": true,
+        "persistent_mcp_median_ms": 457.122,
+        "cli_single_ms": 3006.895,
+        "observed_cli_over_mcp_ratio": 6.577882928408608,
+        "cli_tool_processes": 7,
+        "mcp_trials": 3,
+        "cli_trials": 1
+      },
+      {
+        "task_id": "t03",
+        "equivalent_selected_entity_evidence": true,
+        "persistent_mcp_median_ms": 641.473,
+        "cli_single_ms": 4111.883,
+        "observed_cli_over_mcp_ratio": 6.410064024518569,
+        "cli_tool_processes": 8,
+        "mcp_trials": 3,
+        "cli_trials": 1
+      }
+    ]
+  },
+  "headroom": {
+    "scope": "Approved synthetic navigation aggregate only; no source excerpts, exact hashes, patches, signatures, or approval proofs.",
+    "records": 108,
+    "input_characters": 249728,
+    "compression": {
+      "hash": "504a389c4da9360da30f1f73",
+      "original_tokens": 59624,
+      "compressed_tokens": 4600,
+      "tokens_saved": 55024,
+      "savings_percent": 92.3,
+      "transforms": [
+        "router:smart_crusher:0.08"
+      ],
+      "note": "Original stored with hash=504a389c4da9360da30f1f73. Use mcp__headroom__headroom_retrieve to get full content later.",
+      "proxy": {
+        "url": "http://127.0.0.1:1",
+        "status": "unreachable",
+        "error": "ConnectError: All connection attempts failed",
+        "warning": "Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed)."
+      },
+      "warning": "Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed)."
+    },
+    "retrieval": {
+      "hash": "504a389c4da9360da30f1f73",
+      "source": "local",
+      "retrieval_count": 1,
+      "exact_original_match": true
+    },
+    "provider_input_tokens": null,
+    "limits": "Redundant aggregate navigation only. No actual provider usage, quota or billing savings established; previous sensitive-source denial respected."
+  },
+  "shadow_qualification": {
+    "status": "PASS",
+    "live_controller_changed": false,
+    "provider_calls": 0,
+    "existing_class": "orchestrator.provider_egress.EligibleDiscovery",
+    "loop_commit": "90a48eb4b0b8c856eb00a82cdc475cd178b1985e",
+    "interface_file_sha256": "264eb1f647e4477fd44aca12eb3b3c2a07c8fa3a4e8ed255cda91344ab24bef5",
+    "all_original_context_fields_unchanged": true,
+    "existing_owner_policy_rejection_verified": true,
+    "exact_source_signatures_hashes_excluded_from_navigation": true,
+    "navigation_bytes": 607,
+    "navigation": {
+      "components": [
+        "app/auth",
+        "app/api"
+      ],
+      "confidence": "lexical_structural_only",
+      "relationships": [
+        {
+          "kind": "imports",
+          "source": "app/auth/login.py",
+          "target": "app/auth/tokens.py"
+        },
+        {
+          "kind": "imports",
+          "source": "app/api/auth.py",
+          "target": "app/auth/login.py"
+        }
+      ],
+      "schema": "atlas.worker-navigation.v1",
+      "sources": [
+        "app/auth/login.py",
+        "app/api/auth.py",
+        "app/auth/tokens.py"
+      ],
+      "symbols": [
+        {
+          "file": "app/auth/login.py",
+          "line": 3,
+          "name": "login"
+        },
+        {
+          "file": "app/api/auth.py",
+          "line": 3,
+          "name": "login_endpoint"
+        },
+        {
+          "file": "app/auth/tokens.py",
+          "line": 1,
+          "name": "verify_session"
+        }
+      ],
+      "tests": [
+        "tests/test_auth.py"
+      ],
+      "truncated": [],
+      "unsupported": []
+    }
+  },
+  "artifact_sha256_lf": {
+    "scripts/atlas_worker_discovery.py": "ea2ac2aef91cd468a6d36fbfd7122d847ad54f3a918f5fd6156f8b67c37f2481",
+    "scripts/benchmark_worker_discovery.py": "8c1c2c41af1e75e1ca3b700281e3396ffdb42910d9ce12b451b617fb1cce5d4f",
+    "tests/test_worker_discovery.py": "29d70ba4d44e6217855294f84debd05492b6f734909b8df13dbc1fe581edab81",
+    "tests/fixtures/worker_discovery/expected.json": "d51000768a98858c8117dcfb2a4a38c684391abe34c8d7cdaa5f3e1a4af3e8b7"
+  },
+  "ci": "Exact-head PR CI to be recorded in the local final handoff after commit.",
+  "remaining_blockers": [
+    "Live Engineering Loop integration requires separate approval and interface revalidation.",
+    "No authorized provider transport; actual provider input tokens unavailable.",
+    "Local full Windows certification unavailable.",
+    "Synthetic static benchmark is not broad real-project qualification.",
+    "Headroom HTTP proxy unavailable; offline compression and retrieval qualified."
+  ]
+}

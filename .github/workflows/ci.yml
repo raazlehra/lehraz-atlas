@@ -50,7 +50,14 @@ jobs:
         shell: python
         run: |
           import os, subprocess
-          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "-ra"], check=True)
+          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "tests/test_worker_discovery.py", "tests/test_worker_discovery_regressions.py", "-ra"], check=True)
+
+      - name: Evaluate twelve fixed synthetic discovery tasks
+        shell: python
+        run: |
+          import os, pathlib, subprocess
+          output = pathlib.Path(os.environ["RUNNER_TEMP"]) / "b15-b-discovery-evaluation.json"
+          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "scripts/benchmark_worker_discovery.py", "--atlas", os.environ["ATLAS_EXE"], "--output", str(output), "--trials", "1"], check=True)
 
   tests:
     name: tests (${{ matrix.python-version }})
