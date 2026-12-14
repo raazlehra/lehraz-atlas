@@ -1,0 +1,2100 @@
+{
+  "original_head": "20ec316713772bcc3ecb98a445637c4f3e425fc5",
+  "original_trials": 3,
+  "repeat_trials": 1,
+  "oracle_unchanged": true,
+  "summary": {
+    "git": {
+      "requests": 12,
+      "blocked": 0,
+      "median_total_ms": 3218.817,
+      "sum_total_ms": 40118.854,
+      "median_normalized_bytes": 832.5,
+      "mean_source_precision": 0.7111111111111111,
+      "mean_source_recall": 1.0,
+      "mean_test_precision": 0.6944444444444444,
+      "mean_test_recall": 0.875,
+      "useful_relationship_matches": 11,
+      "provider_input_tokens": null
+    },
+    "atlas": {
+      "requests": 12,
+      "blocked": 0,
+      "median_total_ms": 5370.674999999999,
+      "sum_total_ms": 75226.379,
+      "median_normalized_bytes": 1314.5,
+      "mean_source_precision": 0.6472222222222223,
+      "mean_source_recall": 0.9305555555555556,
+      "mean_test_precision": 0.611111111111111,
+      "mean_test_recall": 1.0,
+      "useful_relationship_matches": 11,
+      "provider_input_tokens": null
+    },
+    "hybrid": {
+      "requests": 12,
+      "blocked": 0,
+      "median_total_ms": 5380.7365,
+      "sum_total_ms": 67285.584,
+      "median_normalized_bytes": 1573.5,
+      "mean_source_precision": 0.625,
+      "mean_source_recall": 1.0,
+      "mean_test_precision": 0.4583333333333333,
+      "mean_test_recall": 1.0,
+      "useful_relationship_matches": 11,
+      "provider_input_tokens": null
+    }
+  },
+  "task_t03": {
+    "before": [
+      {
+        "task_id": "t03",
+        "category": "dependency",
+        "trial": 0,
+        "requested_route": "git",
+        "used_route": "git",
+        "status": "PASS",
+        "atlas_calls": 0,
+        "raw_response_bytes": 3849,
+        "provider_input_tokens": null,
+        "elapsed_ms": 3395.948,
+        "handoff_bytes": 3061,
+        "estimated_context_tokens": 766,
+        "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+        "normalized_handoff_bytes": 1748,
+        "normalized_estimated_tokens": 437,
+        "source_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 3,
+          "selected": 6,
+          "expected": 3
+        },
+        "test_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 4,
+          "expected": 2
+        },
+        "relationship_accuracy": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 8,
+          "expected": 2
+        },
+        "useful_relationships": [
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ]
+        ],
+        "sources": [
+          "app/api/orders.py",
+          "app/billing/cancel.py",
+          "app/billing/checkout.py",
+          "app/billing/refund.py",
+          "app/inventory/reserve.py",
+          "app/storage/orders.py"
+        ],
+        "tests": [
+          "tests/test_cancel.py",
+          "tests/test_checkout.py",
+          "tests/test_inventory.py",
+          "tests/test_refund.py"
+        ],
+        "relationships": [
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "imports"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/refund.py",
+            "app/notifications/email.py",
+            "imports"
+          ]
+        ],
+        "freshness": "pinned_git_verified",
+        "truncated": [],
+        "unsupported": [],
+        "handoff": {
+          "schema": "atlas.worker-discovery.v1",
+          "status": "PASS",
+          "sources": [
+            {
+              "path": "app/storage/orders.py",
+              "blob": "d0b0b48959910cbe8b9f5e5a0417334dec905edb"
+            },
+            {
+              "path": "app/api/orders.py",
+              "blob": "49ba72d0c5350bb7c6d591baed79df8f582c92c4"
+            },
+            {
+              "path": "app/billing/checkout.py",
+              "blob": "49a441063843fbd2633467b9defde453774dce27"
+            },
+            {
+              "path": "app/inventory/reserve.py",
+              "blob": "3fd81a8d8dec348ac2b0148b2eb621b85113f5c0"
+            },
+            {
+              "path": "app/billing/cancel.py",
+              "blob": "83db4eee8f4ecd140abab0a455d684348f5a8e09"
+            },
+            {
+              "path": "app/billing/refund.py",
+              "blob": "ea2a1e4db3157548fb79c4ab220cefbc20a0a24f"
+            }
+          ],
+          "symbols": [
+            {
+              "name": "save_order",
+              "file": "app/storage/orders.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "delete_order",
+              "file": "app/storage/orders.py",
+              "line": 4,
+              "via": "git_ast"
+            },
+            {
+              "name": "create_order",
+              "file": "app/api/orders.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_endpoint",
+              "file": "app/api/orders.py",
+              "line": 8,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_endpoint",
+              "file": "app/api/orders.py",
+              "line": 11,
+              "via": "git_ast"
+            },
+            {
+              "name": "checkout",
+              "file": "app/billing/checkout.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "reserve_stock",
+              "file": "app/inventory/reserve.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_order",
+              "file": "app/billing/cancel.py",
+              "line": 3,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_order",
+              "file": "app/billing/refund.py",
+              "line": 3,
+              "via": "git_ast"
+            }
+          ],
+          "relationships": [
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/refund.py",
+              "target": "app/notifications/email.py",
+              "kind": "imports",
+              "via": "git_ast"
+            }
+          ],
+          "tests": [
+            {
+              "path": "tests/test_checkout.py",
+              "blob": "b91b732f51e04d661ad79a0bcf37f93197104be2"
+            },
+            {
+              "path": "tests/test_inventory.py",
+              "blob": "2a03d9c8f466ada252aae0b151990291a131b599"
+            },
+            {
+              "path": "tests/test_cancel.py",
+              "blob": "bb9ab68314e2063a08580b228034318a32584da6"
+            },
+            {
+              "path": "tests/test_refund.py",
+              "blob": "c7751f501ce3c80a14e721b9137a02da33f25bad"
+            }
+          ],
+          "components": [
+            "app/storage",
+            "app/api",
+            "app/billing",
+            "app/inventory",
+            "app/notifications"
+          ],
+          "unsupported": [],
+          "truncated": [],
+          "confidence": "lexical_structural_only",
+          "freshness": "pinned_git_verified",
+          "advisory_only": true,
+          "binding": {
+            "repository": "C:\\Users\\raazl\\AppData\\Local\\Temp\\atlas-discovery-bench-4r8x433o\\shop",
+            "commit": "a6d7e612253fbe2cb9519316ea7168fa2b37db3c",
+            "allowed_scope": [
+              "app/",
+              "tests/",
+              "config/"
+            ],
+            "protected_scope": []
+          },
+          "route": "git",
+          "provenance": {
+            "source_of_truth": "pinned_git",
+            "local_evidence_manifest_sha256": "512db21d28a2a21fb55506db81ef7e3b2cc71488c199e6ef6b264fc1d6aab081"
+          }
+        }
+      },
+      {
+        "task_id": "t03",
+        "category": "dependency",
+        "trial": 0,
+        "requested_route": "atlas",
+        "used_route": "atlas",
+        "status": "PASS",
+        "atlas_calls": 8,
+        "raw_response_bytes": 25550,
+        "provider_input_tokens": null,
+        "elapsed_ms": 5348.99,
+        "handoff_bytes": 3777,
+        "estimated_context_tokens": 945,
+        "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+        "normalized_handoff_bytes": 2335,
+        "normalized_estimated_tokens": 584,
+        "source_accuracy": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "matched": 2,
+          "selected": 6,
+          "expected": 3
+        },
+        "test_accuracy": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 3,
+          "expected": 2
+        },
+        "relationship_accuracy": {
+          "precision": 0.13333333333333333,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 15,
+          "expected": 2
+        },
+        "useful_relationships": [
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ]
+        ],
+        "sources": [
+          "app/api/orders.py",
+          "app/billing/cancel.py",
+          "app/billing/checkout.py",
+          "app/billing/refund.py",
+          "app/inventory/__init__.py",
+          "app/storage/orders.py"
+        ],
+        "tests": [
+          "tests/test_cancel.py",
+          "tests/test_checkout.py",
+          "tests/test_inventory.py"
+        ],
+        "relationships": [
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "imports"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/refund.py",
+            "app/notifications/email.py",
+            "imports"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "dependency"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "imports"
+          ]
+        ],
+        "freshness": "already_fresh",
+        "truncated": [
+          "atlas_context_budget",
+          "candidate_selection_limit",
+          "selective_deeper_queries"
+        ],
+        "unsupported": [],
+        "handoff": {
+          "schema": "atlas.worker-discovery.v1",
+          "status": "PASS",
+          "sources": [
+            {
+              "path": "app/billing/checkout.py",
+              "blob": "49a441063843fbd2633467b9defde453774dce27"
+            },
+            {
+              "path": "app/storage/orders.py",
+              "blob": "d0b0b48959910cbe8b9f5e5a0417334dec905edb"
+            },
+            {
+              "path": "app/api/orders.py",
+              "blob": "49ba72d0c5350bb7c6d591baed79df8f582c92c4"
+            },
+            {
+              "path": "app/billing/cancel.py",
+              "blob": "83db4eee8f4ecd140abab0a455d684348f5a8e09"
+            },
+            {
+              "path": "app/billing/refund.py",
+              "blob": "ea2a1e4db3157548fb79c4ab220cefbc20a0a24f"
+            },
+            {
+              "path": "app/inventory/__init__.py",
+              "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+            }
+          ],
+          "symbols": [
+            {
+              "file": "app/billing/checkout.py",
+              "name": "checkout",
+              "line": "5-7",
+              "via": "atlas_symbol"
+            },
+            {
+              "name": "save_order",
+              "file": "app/storage/orders.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "delete_order",
+              "file": "app/storage/orders.py",
+              "line": 4,
+              "via": "git_ast"
+            },
+            {
+              "name": "create_order",
+              "file": "app/api/orders.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_endpoint",
+              "file": "app/api/orders.py",
+              "line": 8,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_endpoint",
+              "file": "app/api/orders.py",
+              "line": 11,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_order",
+              "file": "app/billing/cancel.py",
+              "line": 3,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_order",
+              "file": "app/billing/refund.py",
+              "line": 3,
+              "via": "git_ast"
+            }
+          ],
+          "relationships": [
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/refund.py",
+              "target": "app/notifications/email.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "dependency",
+              "via": "atlas_impact"
+            }
+          ],
+          "tests": [
+            {
+              "path": "tests/test_checkout.py",
+              "blob": "b91b732f51e04d661ad79a0bcf37f93197104be2"
+            },
+            {
+              "path": "tests/test_inventory.py",
+              "blob": "2a03d9c8f466ada252aae0b151990291a131b599"
+            },
+            {
+              "path": "tests/test_cancel.py",
+              "blob": "bb9ab68314e2063a08580b228034318a32584da6"
+            }
+          ],
+          "components": [
+            "app/billing",
+            "app/storage",
+            "app/api",
+            "app/inventory",
+            "tests",
+            "app/notifications"
+          ],
+          "unsupported": [],
+          "truncated": [
+            "atlas_context_budget",
+            "candidate_selection_limit",
+            "selective_deeper_queries"
+          ],
+          "confidence": "partial",
+          "freshness": "already_fresh",
+          "advisory_only": true,
+          "binding": {
+            "repository": "C:\\Users\\raazl\\AppData\\Local\\Temp\\atlas-discovery-bench-4r8x433o\\shop",
+            "commit": "a6d7e612253fbe2cb9519316ea7168fa2b37db3c",
+            "allowed_scope": [
+              "app/",
+              "tests/",
+              "config/"
+            ],
+            "protected_scope": []
+          },
+          "route": "atlas",
+          "provenance": {
+            "source_of_truth": "pinned_git",
+            "local_evidence_manifest_sha256": "a18434e19a93d98fc011cc97cd2b03133b8289dc53f695f228a85977971a5abd"
+          }
+        }
+      },
+      {
+        "task_id": "t03",
+        "category": "dependency",
+        "trial": 0,
+        "requested_route": "hybrid",
+        "used_route": "atlas",
+        "status": "PASS",
+        "atlas_calls": 8,
+        "raw_response_bytes": 26301,
+        "provider_input_tokens": null,
+        "elapsed_ms": 5358.278,
+        "handoff_bytes": 3859,
+        "estimated_context_tokens": 965,
+        "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+        "normalized_handoff_bytes": 2358,
+        "normalized_estimated_tokens": 590,
+        "source_accuracy": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "matched": 2,
+          "selected": 6,
+          "expected": 3
+        },
+        "test_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 4,
+          "expected": 2
+        },
+        "relationship_accuracy": {
+          "precision": 0.13333333333333333,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 15,
+          "expected": 2
+        },
+        "useful_relationships": [
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ]
+        ],
+        "sources": [
+          "app/api/orders.py",
+          "app/billing/cancel.py",
+          "app/billing/checkout.py",
+          "app/billing/refund.py",
+          "app/inventory/__init__.py",
+          "app/storage/orders.py"
+        ],
+        "tests": [
+          "tests/test_cancel.py",
+          "tests/test_checkout.py",
+          "tests/test_inventory.py",
+          "tests/test_refund.py"
+        ],
+        "relationships": [
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "imports"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/refund.py",
+            "app/notifications/email.py",
+            "imports"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "dependency"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "imports"
+          ]
+        ],
+        "freshness": "already_fresh",
+        "truncated": [
+          "atlas_context_budget",
+          "candidate_selection_limit",
+          "selective_deeper_queries"
+        ],
+        "unsupported": [],
+        "handoff": {
+          "schema": "atlas.worker-discovery.v1",
+          "status": "PASS",
+          "sources": [
+            {
+              "path": "app/billing/checkout.py",
+              "blob": "49a441063843fbd2633467b9defde453774dce27"
+            },
+            {
+              "path": "app/storage/orders.py",
+              "blob": "d0b0b48959910cbe8b9f5e5a0417334dec905edb"
+            },
+            {
+              "path": "app/api/orders.py",
+              "blob": "49ba72d0c5350bb7c6d591baed79df8f582c92c4"
+            },
+            {
+              "path": "app/billing/cancel.py",
+              "blob": "83db4eee8f4ecd140abab0a455d684348f5a8e09"
+            },
+            {
+              "path": "app/billing/refund.py",
+              "blob": "ea2a1e4db3157548fb79c4ab220cefbc20a0a24f"
+            },
+            {
+              "path": "app/inventory/__init__.py",
+              "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+            }
+          ],
+          "symbols": [
+            {
+              "file": "app/billing/checkout.py",
+              "name": "checkout",
+              "line": "5-7",
+              "via": "atlas_symbol"
+            },
+            {
+              "name": "save_order",
+              "file": "app/storage/orders.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "delete_order",
+              "file": "app/storage/orders.py",
+              "line": 4,
+              "via": "git_ast"
+            },
+            {
+              "name": "create_order",
+              "file": "app/api/orders.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_endpoint",
+              "file": "app/api/orders.py",
+              "line": 8,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_endpoint",
+              "file": "app/api/orders.py",
+              "line": 11,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_order",
+              "file": "app/billing/cancel.py",
+              "line": 3,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_order",
+              "file": "app/billing/refund.py",
+              "line": 3,
+              "via": "git_ast"
+            }
+          ],
+          "relationships": [
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/refund.py",
+              "target": "app/notifications/email.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "dependency",
+              "via": "atlas_impact"
+            }
+          ],
+          "tests": [
+            {
+              "path": "tests/test_checkout.py",
+              "blob": "b91b732f51e04d661ad79a0bcf37f93197104be2"
+            },
+            {
+              "path": "tests/test_inventory.py",
+              "blob": "2a03d9c8f466ada252aae0b151990291a131b599"
+            },
+            {
+              "path": "tests/test_cancel.py",
+              "blob": "bb9ab68314e2063a08580b228034318a32584da6"
+            },
+            {
+              "path": "tests/test_refund.py",
+              "blob": "c7751f501ce3c80a14e721b9137a02da33f25bad"
+            }
+          ],
+          "components": [
+            "app/billing",
+            "app/storage",
+            "app/api",
+            "app/inventory",
+            "tests",
+            "app/notifications"
+          ],
+          "unsupported": [],
+          "truncated": [
+            "atlas_context_budget",
+            "candidate_selection_limit",
+            "selective_deeper_queries"
+          ],
+          "confidence": "partial",
+          "freshness": "already_fresh",
+          "advisory_only": true,
+          "binding": {
+            "repository": "C:\\Users\\raazl\\AppData\\Local\\Temp\\atlas-discovery-bench-4r8x433o\\shop",
+            "commit": "a6d7e612253fbe2cb9519316ea7168fa2b37db3c",
+            "allowed_scope": [
+              "app/",
+              "tests/",
+              "config/"
+            ],
+            "protected_scope": []
+          },
+          "route": "atlas",
+          "provenance": {
+            "source_of_truth": "pinned_git",
+            "local_evidence_manifest_sha256": "3b8cac2718efc0a2f54253088ab86e226f8984dc3b2f2c1dc5138abe23c89ce4"
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "task_id": "t03",
+        "category": "dependency",
+        "trial": 0,
+        "requested_route": "git",
+        "used_route": "git",
+        "status": "PASS",
+        "atlas_calls": 0,
+        "raw_response_bytes": 3849,
+        "provider_input_tokens": null,
+        "elapsed_ms": 3398.184,
+        "handoff_bytes": 3153,
+        "estimated_context_tokens": 789,
+        "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+        "normalized_handoff_bytes": 1748,
+        "normalized_estimated_tokens": 437,
+        "source_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 3,
+          "selected": 6,
+          "expected": 3
+        },
+        "test_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 4,
+          "expected": 2
+        },
+        "relationship_accuracy": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 8,
+          "expected": 2
+        },
+        "useful_relationships": [
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ]
+        ],
+        "sources": [
+          "app/api/orders.py",
+          "app/billing/cancel.py",
+          "app/billing/checkout.py",
+          "app/billing/refund.py",
+          "app/inventory/reserve.py",
+          "app/storage/orders.py"
+        ],
+        "tests": [
+          "tests/test_cancel.py",
+          "tests/test_checkout.py",
+          "tests/test_inventory.py",
+          "tests/test_refund.py"
+        ],
+        "relationships": [
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "imports"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/refund.py",
+            "app/notifications/email.py",
+            "imports"
+          ]
+        ],
+        "freshness": "pinned_git_verified",
+        "truncated": [],
+        "unsupported": [],
+        "handoff": {
+          "schema": "atlas.worker-discovery.v1",
+          "status": "PASS",
+          "sources": [
+            {
+              "path": "app/storage/orders.py",
+              "blob": "d0b0b48959910cbe8b9f5e5a0417334dec905edb"
+            },
+            {
+              "path": "app/api/orders.py",
+              "blob": "49ba72d0c5350bb7c6d591baed79df8f582c92c4"
+            },
+            {
+              "path": "app/billing/checkout.py",
+              "blob": "49a441063843fbd2633467b9defde453774dce27"
+            },
+            {
+              "path": "app/inventory/reserve.py",
+              "blob": "3fd81a8d8dec348ac2b0148b2eb621b85113f5c0"
+            },
+            {
+              "path": "app/billing/cancel.py",
+              "blob": "83db4eee8f4ecd140abab0a455d684348f5a8e09"
+            },
+            {
+              "path": "app/billing/refund.py",
+              "blob": "ea2a1e4db3157548fb79c4ab220cefbc20a0a24f"
+            }
+          ],
+          "symbols": [
+            {
+              "name": "save_order",
+              "file": "app/storage/orders.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "delete_order",
+              "file": "app/storage/orders.py",
+              "line": 4,
+              "via": "git_ast"
+            },
+            {
+              "name": "create_order",
+              "file": "app/api/orders.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_endpoint",
+              "file": "app/api/orders.py",
+              "line": 8,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_endpoint",
+              "file": "app/api/orders.py",
+              "line": 11,
+              "via": "git_ast"
+            },
+            {
+              "name": "checkout",
+              "file": "app/billing/checkout.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "reserve_stock",
+              "file": "app/inventory/reserve.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_order",
+              "file": "app/billing/cancel.py",
+              "line": 3,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_order",
+              "file": "app/billing/refund.py",
+              "line": 3,
+              "via": "git_ast"
+            }
+          ],
+          "relationships": [
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/refund.py",
+              "target": "app/notifications/email.py",
+              "kind": "imports",
+              "via": "git_ast"
+            }
+          ],
+          "tests": [
+            {
+              "path": "tests/test_checkout.py",
+              "blob": "b91b732f51e04d661ad79a0bcf37f93197104be2"
+            },
+            {
+              "path": "tests/test_inventory.py",
+              "blob": "2a03d9c8f466ada252aae0b151990291a131b599"
+            },
+            {
+              "path": "tests/test_cancel.py",
+              "blob": "bb9ab68314e2063a08580b228034318a32584da6"
+            },
+            {
+              "path": "tests/test_refund.py",
+              "blob": "c7751f501ce3c80a14e721b9137a02da33f25bad"
+            }
+          ],
+          "components": [
+            "app/storage",
+            "app/api",
+            "app/billing",
+            "app/inventory",
+            "app/notifications"
+          ],
+          "unsupported": [],
+          "truncated": [],
+          "confidence": "lexical_structural_only",
+          "freshness": "pinned_git_verified",
+          "advisory_only": true,
+          "binding": {
+            "repository": "C:\\Users\\raazl\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{16ac78be-3835-4a92-b0e2-7c25e3c6a293}\\Temp\\atlas-discovery-bench-m41d1195\\shop",
+            "commit": "a6d7e612253fbe2cb9519316ea7168fa2b37db3c",
+            "allowed_scope": [
+              "app/",
+              "tests/",
+              "config/"
+            ],
+            "protected_scope": []
+          },
+          "route": "git",
+          "provenance": {
+            "source_of_truth": "pinned_git",
+            "local_evidence_manifest_sha256": "512db21d28a2a21fb55506db81ef7e3b2cc71488c199e6ef6b264fc1d6aab081"
+          }
+        }
+      },
+      {
+        "task_id": "t03",
+        "category": "dependency",
+        "trial": 0,
+        "requested_route": "atlas",
+        "used_route": "atlas",
+        "status": "PASS",
+        "atlas_calls": 8,
+        "raw_response_bytes": 26930,
+        "provider_input_tokens": null,
+        "elapsed_ms": 5858.609,
+        "handoff_bytes": 3869,
+        "estimated_context_tokens": 968,
+        "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+        "normalized_handoff_bytes": 2335,
+        "normalized_estimated_tokens": 584,
+        "source_accuracy": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "matched": 2,
+          "selected": 6,
+          "expected": 3
+        },
+        "test_accuracy": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 3,
+          "expected": 2
+        },
+        "relationship_accuracy": {
+          "precision": 0.13333333333333333,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 15,
+          "expected": 2
+        },
+        "useful_relationships": [
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ]
+        ],
+        "sources": [
+          "app/api/orders.py",
+          "app/billing/cancel.py",
+          "app/billing/checkout.py",
+          "app/billing/refund.py",
+          "app/inventory/__init__.py",
+          "app/storage/orders.py"
+        ],
+        "tests": [
+          "tests/test_cancel.py",
+          "tests/test_checkout.py",
+          "tests/test_inventory.py"
+        ],
+        "relationships": [
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "imports"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/refund.py",
+            "app/notifications/email.py",
+            "imports"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "dependency"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "imports"
+          ]
+        ],
+        "freshness": "already_fresh",
+        "truncated": [
+          "atlas_context_budget",
+          "candidate_selection_limit",
+          "selective_deeper_queries"
+        ],
+        "unsupported": [],
+        "handoff": {
+          "schema": "atlas.worker-discovery.v1",
+          "status": "PASS",
+          "sources": [
+            {
+              "path": "app/billing/checkout.py",
+              "blob": "49a441063843fbd2633467b9defde453774dce27"
+            },
+            {
+              "path": "app/storage/orders.py",
+              "blob": "d0b0b48959910cbe8b9f5e5a0417334dec905edb"
+            },
+            {
+              "path": "app/api/orders.py",
+              "blob": "49ba72d0c5350bb7c6d591baed79df8f582c92c4"
+            },
+            {
+              "path": "app/billing/cancel.py",
+              "blob": "83db4eee8f4ecd140abab0a455d684348f5a8e09"
+            },
+            {
+              "path": "app/billing/refund.py",
+              "blob": "ea2a1e4db3157548fb79c4ab220cefbc20a0a24f"
+            },
+            {
+              "path": "app/inventory/__init__.py",
+              "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+            }
+          ],
+          "symbols": [
+            {
+              "file": "app/billing/checkout.py",
+              "name": "checkout",
+              "line": "5-7",
+              "via": "atlas_symbol"
+            },
+            {
+              "name": "save_order",
+              "file": "app/storage/orders.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "delete_order",
+              "file": "app/storage/orders.py",
+              "line": 4,
+              "via": "git_ast"
+            },
+            {
+              "name": "create_order",
+              "file": "app/api/orders.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_endpoint",
+              "file": "app/api/orders.py",
+              "line": 8,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_endpoint",
+              "file": "app/api/orders.py",
+              "line": 11,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_order",
+              "file": "app/billing/cancel.py",
+              "line": 3,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_order",
+              "file": "app/billing/refund.py",
+              "line": 3,
+              "via": "git_ast"
+            }
+          ],
+          "relationships": [
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/refund.py",
+              "target": "app/notifications/email.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "dependency",
+              "via": "atlas_impact"
+            }
+          ],
+          "tests": [
+            {
+              "path": "tests/test_checkout.py",
+              "blob": "b91b732f51e04d661ad79a0bcf37f93197104be2"
+            },
+            {
+              "path": "tests/test_inventory.py",
+              "blob": "2a03d9c8f466ada252aae0b151990291a131b599"
+            },
+            {
+              "path": "tests/test_cancel.py",
+              "blob": "bb9ab68314e2063a08580b228034318a32584da6"
+            }
+          ],
+          "components": [
+            "app/billing",
+            "app/storage",
+            "app/api",
+            "app/inventory",
+            "tests",
+            "app/notifications"
+          ],
+          "unsupported": [],
+          "truncated": [
+            "atlas_context_budget",
+            "candidate_selection_limit",
+            "selective_deeper_queries"
+          ],
+          "confidence": "partial",
+          "freshness": "already_fresh",
+          "advisory_only": true,
+          "binding": {
+            "repository": "C:\\Users\\raazl\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{16ac78be-3835-4a92-b0e2-7c25e3c6a293}\\Temp\\atlas-discovery-bench-m41d1195\\shop",
+            "commit": "a6d7e612253fbe2cb9519316ea7168fa2b37db3c",
+            "allowed_scope": [
+              "app/",
+              "tests/",
+              "config/"
+            ],
+            "protected_scope": []
+          },
+          "route": "atlas",
+          "provenance": {
+            "source_of_truth": "pinned_git",
+            "local_evidence_manifest_sha256": "612fd16f3e3d97556a5c71e8228ffc03f78bac9ba27b3e49dfa4b949ac487303"
+          }
+        }
+      },
+      {
+        "task_id": "t03",
+        "category": "dependency",
+        "trial": 0,
+        "requested_route": "hybrid",
+        "used_route": "atlas",
+        "status": "PASS",
+        "atlas_calls": 8,
+        "raw_response_bytes": 26667,
+        "provider_input_tokens": null,
+        "elapsed_ms": 6814.994,
+        "handoff_bytes": 3903,
+        "estimated_context_tokens": 976,
+        "token_estimation": "UTF-8 bytes/4 heuristic, not provider usage",
+        "normalized_handoff_bytes": 2314,
+        "normalized_estimated_tokens": 579,
+        "source_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 3,
+          "selected": 6,
+          "expected": 3
+        },
+        "test_accuracy": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 4,
+          "expected": 2
+        },
+        "relationship_accuracy": {
+          "precision": 0.14285714285714285,
+          "recall": 1.0,
+          "matched": 2,
+          "selected": 14,
+          "expected": 2
+        },
+        "useful_relationships": [
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ]
+        ],
+        "sources": [
+          "app/api/orders.py",
+          "app/billing/cancel.py",
+          "app/billing/checkout.py",
+          "app/billing/refund.py",
+          "app/inventory/reserve.py",
+          "app/storage/orders.py"
+        ],
+        "tests": [
+          "tests/test_cancel.py",
+          "tests/test_checkout.py",
+          "tests/test_inventory.py",
+          "tests/test_refund.py"
+        ],
+        "relationships": [
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "calls"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/cancel.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "calls"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/checkout.py",
+            "imports"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "calls"
+          ],
+          [
+            "app/api/orders.py",
+            "app/billing/refund.py",
+            "imports"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "calls"
+          ],
+          [
+            "app/billing/cancel.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/billing/totals.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/inventory/reserve.py",
+            "imports"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "calls"
+          ],
+          [
+            "app/billing/checkout.py",
+            "app/storage/orders.py",
+            "imports"
+          ],
+          [
+            "app/billing/refund.py",
+            "app/notifications/email.py",
+            "imports"
+          ],
+          [
+            "tests/test_checkout.py",
+            "app/billing/checkout.py",
+            "calls"
+          ]
+        ],
+        "freshness": "already_fresh",
+        "truncated": [
+          "atlas_context_budget",
+          "candidate_selection_limit",
+          "selective_deeper_queries"
+        ],
+        "unsupported": [],
+        "handoff": {
+          "schema": "atlas.worker-discovery.v1",
+          "status": "PASS",
+          "sources": [
+            {
+              "path": "app/storage/orders.py",
+              "blob": "d0b0b48959910cbe8b9f5e5a0417334dec905edb"
+            },
+            {
+              "path": "app/api/orders.py",
+              "blob": "49ba72d0c5350bb7c6d591baed79df8f582c92c4"
+            },
+            {
+              "path": "app/billing/checkout.py",
+              "blob": "49a441063843fbd2633467b9defde453774dce27"
+            },
+            {
+              "path": "app/inventory/reserve.py",
+              "blob": "3fd81a8d8dec348ac2b0148b2eb621b85113f5c0"
+            },
+            {
+              "path": "app/billing/cancel.py",
+              "blob": "83db4eee8f4ecd140abab0a455d684348f5a8e09"
+            },
+            {
+              "path": "app/billing/refund.py",
+              "blob": "ea2a1e4db3157548fb79c4ab220cefbc20a0a24f"
+            }
+          ],
+          "symbols": [
+            {
+              "name": "save_order",
+              "file": "app/storage/orders.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "delete_order",
+              "file": "app/storage/orders.py",
+              "line": 4,
+              "via": "git_ast"
+            },
+            {
+              "name": "create_order",
+              "file": "app/api/orders.py",
+              "line": 5,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_endpoint",
+              "file": "app/api/orders.py",
+              "line": 8,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_endpoint",
+              "file": "app/api/orders.py",
+              "line": 11,
+              "via": "git_ast"
+            },
+            {
+              "file": "app/billing/checkout.py",
+              "name": "checkout",
+              "line": "5-7",
+              "via": "atlas_symbol"
+            },
+            {
+              "name": "reserve_stock",
+              "file": "app/inventory/reserve.py",
+              "line": 1,
+              "via": "git_ast"
+            },
+            {
+              "name": "cancel_order",
+              "file": "app/billing/cancel.py",
+              "line": 3,
+              "via": "git_ast"
+            },
+            {
+              "name": "refund_order",
+              "file": "app/billing/refund.py",
+              "line": 3,
+              "via": "git_ast"
+            }
+          ],
+          "relationships": [
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "imports",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/billing/totals.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/inventory/reserve.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "imports",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "app/billing/refund.py",
+              "target": "app/notifications/email.py",
+              "kind": "imports",
+              "via": "git_ast"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/cancel.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_callers"
+            },
+            {
+              "source": "app/api/orders.py",
+              "target": "app/billing/refund.py",
+              "kind": "calls",
+              "via": "atlas_dependencies"
+            },
+            {
+              "source": "tests/test_checkout.py",
+              "target": "app/billing/checkout.py",
+              "kind": "calls",
+              "via": "atlas_callers"
+            },
+            {
+              "source": "app/billing/cancel.py",
+              "target": "app/storage/orders.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            },
+            {
+              "source": "app/billing/checkout.py",
+              "target": "app/storage/orders.py",
+              "kind": "calls",
+              "via": "atlas_impact"
+            }
+          ],
+          "tests": [
+            {
+              "path": "tests/test_checkout.py",
+              "blob": "b91b732f51e04d661ad79a0bcf37f93197104be2"
+            },
+            {
+              "path": "tests/test_inventory.py",
+              "blob": "2a03d9c8f466ada252aae0b151990291a131b599"
+            },
+            {
+              "path": "tests/test_cancel.py",
+              "blob": "bb9ab68314e2063a08580b228034318a32584da6"
+            },
+            {
+              "path": "tests/test_refund.py",
+              "blob": "c7751f501ce3c80a14e721b9137a02da33f25bad"
+            }
+          ],
+          "components": [
+            "app/storage",
+            "app/api",
+            "app/billing",
+            "app/inventory",
+            "tests",
+            "app/notifications"
+          ],
+          "unsupported": [],
+          "truncated": [
+            "atlas_context_budget",
+            "candidate_selection_limit",
+            "selective_deeper_queries"
+          ],
+          "confidence": "partial",
+          "freshness": "already_fresh",
+          "advisory_only": true,
+          "binding": {
+            "repository": "C:\\Users\\raazl\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{16ac78be-3835-4a92-b0e2-7c25e3c6a293}\\Temp\\atlas-discovery-bench-m41d1195\\shop",
+            "commit": "a6d7e612253fbe2cb9519316ea7168fa2b37db3c",
+            "allowed_scope": [
+              "app/",
+              "tests/",
+              "config/"
+            ],
+            "protected_scope": []
+          },
+          "route": "atlas",
+          "provenance": {
+            "source_of_truth": "pinned_git",
+            "local_evidence_manifest_sha256": "fb1ade6a8533a9e3cd202e0a6eed735c2e35f0ccf4aced4e3e9cc18288c266fd"
+          }
+        }
+      }
+    ]
+  },
+  "limits": "One controlled repeat of all 12 tasks/methods; latency is not directly comparable to the original three-trial median. Original evidence is preserved.",
+  "focused_windows": "24 passed, including six owner-review regressions; no new full Windows sandbox campaign."
+}

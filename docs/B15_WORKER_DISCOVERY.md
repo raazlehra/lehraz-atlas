@@ -215,3 +215,22 @@ a universal winner on this evaluation.
 
 No b15 release, Kotlin/Java/C# feature, compatibility-interface change or live
 controller modification is included.
+
+## Owner-review corrections (b15-B final)
+
+Hybrid now retains ranked Git evidence before Atlas enrichment and ranks package
+initializers below substantive lexical candidates, using the same six-source and
+context limits. MCP clients are published only after version validation. Rejected
+clients close; initialization failures leave no reusable client; request failures
+and cancellation invalidate and close the session in its owning task. Git fallback
+remains available within the approved deadline. Six focused regressions cover
+ranking at two budgets, repeated version rejection, initialization, timeout/retry
+and Git fallback. Windows focused qualification passed 24 tests.
+
+The original benchmark remains unchanged. One new Windows trial repeated all
+12 tasks and three methods (36 requests; none blocked). Task t03 hybrid now retains
+`app/inventory/reserve.py` and no `__init__.py` source candidate. Hybrid aggregate
+source recall increases from 0.9722 to 1.0000, precision from 0.6111 to 0.6250;
+test recall remains 1.0000. Median normalized bytes increase from 1,500 to 1,573.5.
+One-trial repeat latency is not a controlled estimate of speed improvement over
+the original three-trial medians. See `docs/evidence/b15-b/owner-review.json`.

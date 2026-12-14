@@ -15,6 +15,7 @@ import math
 import os
 import re
 import shutil
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from time import monotonic
@@ -92,9 +93,12 @@ class MCPAtlas:
         return self
 
     async def __aexit__(self, *exc):
-        if self.client:
-            await self.client.__aexit__(*exc)
-            self.client = None
+        await self.close(*exc)
+
+    async def close(self, *exc):
+        client, self.client = self.client, None
+        if client is not None:
+            await client.__aexit__(*(exc or (None, None, None)))
 
     def verify(self, root):
         path = self.executable
@@ -115,17 +119,38 @@ class MCPAtlas:
             environment["PYTHONNOUSERSITE"] = "1"
             client = Client(StdioServerParameters(command=str(self.executable), args=["mcp"],
                             env=environment), mode="legacy", read_timeout_seconds=60)
-            await client.__aenter__()
-            self.client = client
+            # The SDK unwinds a failed __aenter__; never publish a partial client.
+            try:
+                await client.__aenter__()
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                raise Blocked("Atlas initialization failed") from exc
             self.starts += 1
-            if client.server_info.version != VERSION:
-                raise Blocked("Unsupported installed Atlas version")
-        result = await self.client.call_tool("atlas_" + tool, arguments)
-        if result.is_error or not isinstance(result.structured_content, dict):
-            raise Blocked("Atlas tool returned an unsupported/error result")
-        if "error" in result.structured_content:
-            raise Blocked("Atlas analysis is unavailable")
-        return result.structured_content
+            try:
+                if getattr(client.server_info, "version", None) != VERSION:
+                    raise Blocked("Unsupported installed Atlas version")
+            except BaseException:
+                with suppress(Exception):
+                    await client.__aexit__(None, None, None)
+                raise
+            self.client = client
+        try:
+            result = await self.client.call_tool("atlas_" + tool, arguments)
+            if result.is_error or not isinstance(result.structured_content, dict):
+                raise Blocked("Atlas tool returned an unsupported/error result")
+            if "error" in result.structured_content:
+                raise Blocked("Atlas analysis is unavailable")
+            return result.structured_content
+        except BaseException as exc:
+            # Close in the same task that entered the SDK's AnyIO context.
+            # Clearing first prevents reuse even if cancellation/cleanup fails.
+            with suppress(Exception):
+                await self.close()
+            if isinstance(exc, asyncio.CancelledError | Blocked):
+                raise
+            raise Blocked("Atlas session failed and was invalidated") from exc
+
 
 
 class CLIAtlas(MCPAtlas):
@@ -246,7 +271,7 @@ class DiscoveryWorker:
                     used = "git"
             if used == "git" or route == "hybrid":
                 lexical = self.git_candidates(request.task)
-                selected = list(dict.fromkeys([*hinted, *selected, *lexical]))
+                selected = list(dict.fromkeys([*hinted, *lexical, *selected]))
             selected = list(dict.fromkeys(selected))
             all_sources = [p for p in selected if not is_test(p)]
             all_tests = [p for p in selected if is_test(p)]
@@ -378,7 +403,7 @@ class DiscoveryWorker:
         self.record("git_grep", {"terms": words}, raw.decode("utf-8"))
         paths = [line.partition(":")[2] for line in raw.decode().splitlines()]
         return sorted({p for p in paths if p in self.tracked},
-                      key=lambda p: (-sum(word in p.lower() for word in words), p))
+                      key=lambda p: (Path(p).name == "__init__.py", -sum(word in p.lower() for word in words), p))
 
     def edge(self, source, target, kind, via):
         if source in self.tracked and target in self.tracked and source != target:

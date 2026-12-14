@@ -50,7 +50,7 @@ jobs:
         shell: python
         run: |
           import os, subprocess
-          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "tests/test_worker_discovery.py", "-ra"], check=True)
+          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "tests/test_worker_discovery.py", "tests/test_worker_discovery_regressions.py", "-ra"], check=True)
 
       - name: Evaluate twelve fixed synthetic discovery tasks
         shell: python
