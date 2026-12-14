@@ -22,10 +22,12 @@ from repomind.errors import RepoMindError
 from repomind.git import inspect_git
 from repomind.go_analysis import go_graph_needs_refresh
 from repomind.graph import rebuild_dependency_graph
+from repomind.kotlin_analysis import kotlin_graph_needs_refresh
 from repomind.memory import sync_automatic_memory
 from repomind.models import ChangeSet, ScannedFile
 from repomind.parsers import ParserRegistry
 from repomind.parsers.go import GO_REVISION, is_go_path
+from repomind.parsers.kotlin import KOTLIN_REVISION, is_kotlin_path
 from repomind.scanner import RepositoryScanner
 from repomind.utils import hash_file
 
@@ -112,6 +114,7 @@ class Indexer:
         metadata_only: list[str] = []
         hashes: dict[str, str] = {}
         go_refresh = any(is_go_path(path) for path in indexed) and go_graph_needs_refresh(database)
+        kotlin_refresh = any(is_kotlin_path(path) for path in indexed) and kotlin_graph_needs_refresh(database)
         has_indexed_configs = any(is_config_path(path) for path in indexed)
         config_refresh = has_indexed_configs and config_graph_needs_refresh(database)
         config_reader_upgrade = has_indexed_configs and database.get_meta(CONFIG_META_KEY) is None
@@ -122,6 +125,10 @@ class Indexer:
             hashes[path] = digest
             if (
                 digest != str(previous["content_hash"])
+                or current.language != str(previous["language"])
+                or current.purpose != str(previous["purpose"])
+                or current.is_test != bool(previous["is_test"])
+                or (is_kotlin_path(path) and (kotlin_refresh or not str(previous["summary"]).startswith(KOTLIN_REVISION)))
                 or (
                     is_go_path(path)
                     and (go_refresh or not str(previous["summary"]).startswith(GO_REVISION))
@@ -183,7 +190,7 @@ class Indexer:
                 *(
                     new
                     for old, new in changes.renamed
-                    if is_go_path(old) or is_go_path(new) or is_config_path(old) or is_config_path(new)
+                    if is_go_path(old) or is_go_path(new) or is_config_path(old) or is_config_path(new) or is_kotlin_path(old) or is_kotlin_path(new)
                 ),
             ]
             with database.transaction():

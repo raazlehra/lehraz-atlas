@@ -1,0 +1,319 @@
+{
+  "schema": "atlas.b15-c-validation.v1",
+  "date": "2026-12-15",
+  "base_commit": "2c6b8153035e0d9977e80c3ee81c0a66aa7a12c0",
+  "b15_b_closure": {
+    "pr": 26,
+    "validated_head": "84ae0f4ea9dac349a8086e7435578fd75b45a7dd",
+    "merge": {
+      "sha": "2c6b8153035e0d9977e80c3ee81c0a66aa7a12c0",
+      "merged": true,
+      "message": "Pull Request successfully merged"
+    },
+    "tree_same": true,
+    "tree": "900475d86d23cad5e1555aee68d34971f4e21dbd",
+    "exact_head_ci": {
+      "url": "https://github.com/raazlehra/lehraz-atlas/actions/runs/49353823012",
+      "jobs": [
+        {
+          "id": 151882052090,
+          "name": "worker-preflight-b14 (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151882052591,
+          "name": "tests (3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151882052614,
+          "name": "tests (3.13)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151882052708,
+          "name": "quality",
+          "conclusion": "success"
+        },
+        {
+          "id": 151882052741,
+          "name": "tests (3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151882052787,
+          "name": "worker-preflight-b14 (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151882052910,
+          "name": "windows-wheel-smoke",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "post_merge_ci": {
+      "url": "https://github.com/raazlehra/lehraz-atlas/actions/runs/49354567542",
+      "jobs": [
+        {
+          "id": 151884778423,
+          "name": "quality",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884779024,
+          "name": "windows-wheel-smoke",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884779064,
+          "name": "worker-preflight-b14 (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884779161,
+          "name": "tests (3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884779188,
+          "name": "tests (3.13)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884779205,
+          "name": "tests (3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 151884779248,
+          "name": "worker-preflight-b14 (windows-latest)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "dedicated_tests_per_platform": 52,
+    "local_windows_focused": 24,
+    "new_full_windows_diagnostic": false
+  },
+  "focused_windows": {
+    "passed": 49,
+    "skipped": 0,
+    "seconds": 67.768
+  },
+  "linux_full": {
+    "passed": 641,
+    "skipped": 5,
+    "seconds": 71.249,
+    "installed_b14": true
+  },
+  "quality": {
+    "ruff": "PASS",
+    "mypy_modules": 44
+  },
+  "real_repository_qualification": {
+    "oracle": {
+      "method": "Authored from pinned source inspection before candidate real-repository indexing. File edges are static references, not runtime calls or compiler/type facts.",
+      "cases": [
+        {
+          "name": "android-architecture-samples",
+          "commit": "ee66e1526b84c026615df032c705842b7d2a521f",
+          "task": "Trace DefaultTaskRepository TaskDao NetworkDataSource createTask and affected tests",
+          "source": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepository.kt",
+          "symbols": [
+            "DefaultTaskRepository",
+            "createTask",
+            "TaskDetailViewModel",
+            "TaskDetailUiState"
+          ],
+          "expected_dependencies": [
+            "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/source/local/TaskDao.kt",
+            "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/source/network/NetworkDataSource.kt"
+          ],
+          "expected_tests": [
+            "app/src/test/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepositoryTest.kt"
+          ]
+        },
+        {
+          "name": "kotlinx-coroutines-core-case",
+          "commit": "8de702c6c9d4767607f43e6228825c60ae1c6841",
+          "task": "Trace CompletableJob completion and Job lifecycle dependencies and relevant tests",
+          "source": "kotlinx-coroutines-core/common/src/CompletableJob.kt",
+          "symbols": [
+            "CompletableJob",
+            "completeExceptionally",
+            "launch"
+          ],
+          "expected_dependencies": [
+            "kotlinx-coroutines-core/common/src/Job.kt"
+          ],
+          "expected_tests": [
+            "kotlinx-coroutines-core/common/test/CompletableJobTest.kt"
+          ],
+          "scope": "kotlinx-coroutines-core/common/src and common/test plus literal build/settings; full-repository attempt exceeded the unchanged 40,000 record budget and withheld graph promotion."
+        }
+      ]
+    },
+    "results": [
+      {
+        "name": "android-architecture-samples",
+        "commit": "ee66e1526b84c026615df032c705842b7d2a521f",
+        "source_only": true,
+        "oracle_sha256": "6f05f62538b65d4baf12a95c913d1ae308b23eb946a0a02e64fb81d0b339693b",
+        "candidate_symbols_found": {
+          "DefaultTaskRepository": 1,
+          "createTask": 4,
+          "TaskDetailViewModel": 1,
+          "TaskDetailUiState": 1
+        },
+        "b14_symbols_found": {
+          "DefaultTaskRepository": 1,
+          "createTask": 1,
+          "TaskDetailViewModel": 1,
+          "TaskDetailUiState": 1
+        },
+        "expected_dependency_hits": [
+          "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/source/local/TaskDao.kt",
+          "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/source/network/NetworkDataSource.kt"
+        ],
+        "missing_expected_dependencies": [],
+        "expected_test_hits": [
+          "app/src/test/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepositoryTest.kt"
+        ],
+        "missing_expected_tests": [],
+        "source_in_context": true,
+        "index_counts": {
+          "files": 87,
+          "symbols": 604,
+          "imports": 667,
+          "references": 2020,
+          "dependencies": 353,
+          "routes": 0,
+          "memory": 8
+        },
+        "parser_errors": [
+          {
+            "path": "spotless/copyright.xml",
+            "parse_error": "XMLParseError: no element found: line 17, column 0"
+          }
+        ],
+        "static_analysis_partial": true,
+        "compiler_runtime_or_coverage_certification": false,
+        "timings_ms": {
+          "b14_initialize": 4571.583,
+          "b14_symbols_cli": 7449.928,
+          "candidate_upgrade": 1831.396,
+          "candidate_analysis": 26.874,
+          "candidate_context": 771.76,
+          "fresh_refresh": 1290.189
+        },
+        "upgrade_parsed_files": 61,
+        "fresh_reparsed_files": 0,
+        "context_bytes": 7224,
+        "test_impact_bytes": 8142,
+        "provider_input_tokens": null,
+        "commands_executed": false
+      },
+      {
+        "name": "kotlinx-coroutines-core-case",
+        "commit": "8de702c6c9d4767607f43e6228825c60ae1c6841",
+        "source_only": true,
+        "oracle_sha256": "6f05f62538b65d4baf12a95c913d1ae308b23eb946a0a02e64fb81d0b339693b",
+        "candidate_symbols_found": {
+          "CompletableJob": 1,
+          "completeExceptionally": 4,
+          "launch": 5
+        },
+        "b14_symbols_found": {
+          "CompletableJob": 1,
+          "completeExceptionally": 0,
+          "launch": 4
+        },
+        "expected_dependency_hits": [
+          "kotlinx-coroutines-core/common/src/Job.kt"
+        ],
+        "missing_expected_dependencies": [],
+        "expected_test_hits": [
+          "kotlinx-coroutines-core/common/test/CompletableJobTest.kt"
+        ],
+        "missing_expected_tests": [],
+        "source_in_context": true,
+        "index_counts": {
+          "files": 267,
+          "symbols": 5946,
+          "imports": 892,
+          "references": 13327,
+          "dependencies": 2587,
+          "routes": 0,
+          "memory": 4
+        },
+        "parser_errors": [],
+        "static_analysis_partial": true,
+        "compiler_runtime_or_coverage_certification": false,
+        "timings_ms": {
+          "b14_initialize": 7736.442,
+          "b14_symbols_cli": 6382.161,
+          "candidate_upgrade": 21975.743,
+          "candidate_analysis": 73.449,
+          "candidate_context": 3543.812,
+          "fresh_refresh": 3603.362
+        },
+        "upgrade_parsed_files": 267,
+        "fresh_reparsed_files": 0,
+        "context_bytes": 6747,
+        "test_impact_bytes": 54528,
+        "provider_input_tokens": null,
+        "commands_executed": false
+      }
+    ],
+    "limitations": "Source-only sparse public checkouts at recorded commits. Static fixture/real-source qualification, not Gradle/compiler/runtime validation. CLI startup included in baseline symbol timing; not a fair performance ratio against direct candidate queries."
+  },
+  "headroom": {
+    "scope": "80 verbose synthetic Kotlin navigation records only; no exact source/hashes/signatures/patches/approval evidence. Previous sensitive-source denial respected.",
+    "input_characters": 97901,
+    "retrieval": {
+      "exact_match": true,
+      "characters": 97901
+    },
+    "provider_input_tokens": null,
+    "optional_proxy_installed": false,
+    "limits": "Highly redundant synthetic aggregate; not a coding prompt. No provider usage, cost or Codex quota savings established. Shared service totals not attributed to this adapter.",
+    "compression": {
+      "hash": "66eb808888c2777552a4e149",
+      "original_tokens": 21454,
+      "compressed_tokens": 1450,
+      "tokens_saved": 20004,
+      "savings_percent": 93.2,
+      "transforms": [
+        "router:smart_crusher:0.07"
+      ],
+      "note": "Original stored with hash=66eb808888c2777552a4e149. Use mcp__headroom__headroom_retrieve to get full content later.",
+      "proxy": {
+        "url": "http://127.0.0.1:1",
+        "status": "unreachable",
+        "error": "ConnectError: All connection attempts failed",
+        "warning": "Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed)."
+      },
+      "warning": "Configured proxy http://127.0.0.1:1 is unreachable (ConnectError: All connection attempts failed)."
+    }
+  },
+  "limits": [
+    "Static declaration/reference graph, not compiler/type/runtime/coverage certification.",
+    "Whole kotlinx.coroutines case exceeded unchanged record cap; bounded common core case qualified.",
+    "No new full Windows diagnostic campaign or full Windows certification.",
+    "Unrelated Android copyright XML template remains a configuration parser error.",
+    "No authorized provider transport; provider input tokens null; Headroom proxy unavailable.",
+    "Live Engineering Loop unchanged; no b15 publication or Java/C# implementation."
+  ],
+  "runtime_sha256_lf": {
+    "repomind/parsers/kotlin.py": "f0b1f64f113e7b7a27598670300edb543f1a49c622311ec107f882194ab17e8c",
+    "repomind/kotlin_analysis.py": "86cc616f671746b4821b0e2330621ffa61db2c4663d6e86f2995b742d99726ba",
+    "repomind/scanner.py": "81ef90593677d8239b5f43544072c3b2e788406c4dd8b1113286ca9ab54a2375",
+    "repomind/indexer.py": "4c1d40334a857cb26427372a659d99f64d4aa3d8f3ea6b71c1e33818af2cada8",
+    "repomind/graph.py": "f4124614299dd2bb2d5296686509ebc25c45f91b0b1ca23999a1f35baa5fb6f6",
+    "repomind/test_impact.py": "1b95e6da833abdc9b4c807eaa18d2f9a87208e419544a9780b43a9ea22c9f4c2",
+    "tests/test_kotlin_intelligence.py": "1bc208f548a3c888efdb4a4cd44d6cab4e477c15d7d6835b592207866665111c",
+    "tests/test_kotlin_additional.py": "b0124ac4d92ea5d556e407168350b56b2cf43a882a4425051585e0ebd0caa775"
+  },
+  "exact_head_ci": "Recorded after commit in the final handoff; no pre-commit CI certification claimed."
+}

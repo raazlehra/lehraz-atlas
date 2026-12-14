@@ -20,6 +20,7 @@ from repomind.config_analysis import is_config_path
 from repomind.database import IndexDatabase
 from repomind.git import _run_git, passive_git_command, passive_git_environment
 from repomind.go_analysis import load_go_analysis
+from repomind.kotlin_analysis import load_kotlin_analysis
 from repomind.parsers.go import is_go_path
 from repomind.scanner import classify_file, is_executable_test_path
 
@@ -465,6 +466,20 @@ def analyze_test_impact(
         "by_language": by_language,
     }
 
+    kotlin_selected = [item for item in changed if str(item["path"]).endswith((".kt", ".kts"))]
+    kotlin_analysis = load_kotlin_analysis(database) if kotlin_selected else {}
+    if kotlin_selected:
+        kotlin_supported = all(kotlin_analysis.get("files", {}).get(str(item["path"]), {}).get("supported", False) for item in kotlin_selected) and not kotlin_analysis.get("truncated", True)
+        capabilities["by_language"]["kotlin"] = {"dependency_graph_supported": kotlin_supported, "test_selection_supported": kotlin_supported, "runner_supported": False}
+        capabilities["dependency_graph_supported"] = capabilities["dependency_graph_supported"] and kotlin_supported
+        capabilities["test_selection_supported"] = capabilities["test_selection_supported"] and kotlin_supported
+        capabilities["runner_supported"] = False
+        warnings.append("Kotlin recommendations use bounded local static evidence; compiler resolution, Gradle variants, Java interop, instrumentation execution and coverage are unknown. No commands execute.")
+        evidence.append({"kind": "kotlin-local-analysis", "detail": kotlin_analysis.get("scope", "Kotlin evidence unavailable"), "limitations": kotlin_analysis.get("notes", []), "commands_executed": False})
+        for item in kotlin_selected:
+            info = kotlin_analysis.get("files", {}).get(str(item["path"]), {})
+            warnings.extend("Kotlin: "+str(note) for note in info.get("limitations", []))
+
     any_truncation = bool(
         graph_stats.truncated
         or area_stats["truncated"]
@@ -473,6 +488,7 @@ def analyze_test_impact(
         or selection_stats["truncated"]
         or budget.reasons
         or (has_go and go_analysis.get("truncated"))
+        or (kotlin_selected and kotlin_analysis.get("truncated"))
     )
     if has_go:
         evidence.append({"kind": "go-local-package-analysis", "detail": go_analysis.get("scope", "Local Go evidence is unavailable"),
@@ -2089,7 +2105,7 @@ def _relevant_tests(
                         },
                         evidence_store,
                     )
-        if changed_item.get("language") == "go":
+        if changed_item.get("language") in {"go", "kotlin"}:
             continue
         for test_path in test_paths:
             if evidence_store.exhausted:
@@ -2663,6 +2679,7 @@ def _gradle_commands(
         path_value
         for path_value in test_paths
         if Path(path_value).suffix.lower() in {".java", ".kt", ".kts"}
+        and "/androidtest/" not in path_value.lower()
     )
     selected = sorted(set(gradle_tests) & relevant_paths)
     return [
@@ -2672,7 +2689,7 @@ def _gradle_commands(
             [executable, "test"],
             ".",
             selected or gradle_tests,
-            "Recommend the existing Gradle test task; no test configuration is modified.",
+            "Recommend the existing Gradle unit-test task only; instrumentation requires separately approved device/variant-specific execution. No test configuration is modified.",
         )
     ]
 

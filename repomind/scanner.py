@@ -52,6 +52,17 @@ def _has_top_level_test_runner_calls(path: Path) -> bool:
     except OSError:
         return False
 
+def _has_kotlin_test_annotation(path: Path) -> bool:
+    from repomind.parsers.kotlin import MAX_SOURCE, KotlinParser
+    try:
+        if any(_is_symlink_or_junction(p) for p in (path, *path.parents)) or path.stat().st_size>MAX_SOURCE:
+            return False
+        result=KotlinParser().parse(path,path.name,path.read_text(encoding="utf-8-sig",errors="replace"))
+        return any(r.kind=="kotlin-test-annotation" for r in result.edges)
+    except OSError:
+        return False
+
+
 SOURCE_EXTENSIONS: dict[str, str] = {
     ".py": "python",
     ".pyi": "python",
@@ -139,6 +150,11 @@ def is_executable_test_path(relative: str, root: Path | None = None) -> bool:
     name = path.name.lower()
     suffix = path.suffix.lower()
     lower_parts = {part.lower() for part in path.parts[:-1]}
+    if suffix == ".kt" and lower_parts & {"test", "androidtest"}:
+        # Kotlin package names such as data must not erase Gradle test-source evidence.
+        if lower_parts & TEST_SUPPORT_DIRECTORIES:
+            return path.stem.lower().endswith(("test", "tests", "testcase")) or root is not None and _has_kotlin_test_annotation(root / path)
+        return True
     if lower_parts & TEST_SUPPORT_DIRECTORIES:
         return False
     if name in {"conftest.py", "e2e_server.py"}:
@@ -164,6 +180,7 @@ def is_executable_test_path(relative: str, root: Path | None = None) -> bool:
             or "tests" in lower_parts
             or "androidtest" in lower_parts
             or stem.endswith(("test", "tests", "testcase"))
+            or suffix == ".kt" and root is not None and _has_kotlin_test_annotation(root / path)
         )
     if suffix == ".go":
         return name.endswith("_test.go")
