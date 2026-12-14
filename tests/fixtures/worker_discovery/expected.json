@@ -1,0 +1,240 @@
+{
+  "method": "Manually declared from authored synthetic source before adapter evaluation; direct tests plus named flow participants.",
+  "tasks": [
+    {
+      "id": "t01",
+      "category": "symbol",
+      "repository": "shop",
+      "task": "Locate compute_total in app/billing/totals.py",
+      "sources": [
+        "app/billing/totals.py"
+      ],
+      "tests": [
+        "tests/test_totals.py"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "t02",
+      "category": "unknown",
+      "repository": "shop",
+      "task": "Find basket discount tax and currency rounding logic",
+      "sources": [
+        "app/billing/totals.py"
+      ],
+      "tests": [
+        "tests/test_totals.py"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "t03",
+      "category": "dependency",
+      "repository": "shop",
+      "task": "Trace checkout inventory reservation and order storage",
+      "sources": [
+        "app/billing/checkout.py",
+        "app/inventory/reserve.py",
+        "app/storage/orders.py"
+      ],
+      "tests": [
+        "tests/test_checkout.py",
+        "tests/test_inventory.py"
+      ],
+      "relationships": [
+        {
+          "source": "app/billing/checkout.py",
+          "target": "app/inventory/reserve.py",
+          "kind": "imports"
+        },
+        {
+          "source": "app/billing/checkout.py",
+          "target": "app/storage/orders.py",
+          "kind": "imports"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "category": "authentication",
+      "repository": "shop",
+      "task": "Trace login credentials and session verification",
+      "sources": [
+        "app/auth/login.py",
+        "app/auth/tokens.py",
+        "app/api/auth.py"
+      ],
+      "tests": [
+        "tests/test_auth.py"
+      ],
+      "relationships": [
+        {
+          "source": "app/auth/login.py",
+          "target": "app/auth/tokens.py",
+          "kind": "imports"
+        },
+        {
+          "source": "app/api/auth.py",
+          "target": "app/auth/login.py",
+          "kind": "imports"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "category": "api",
+      "repository": "shop",
+      "task": "Change cancel order API behavior",
+      "sources": [
+        "app/api/orders.py",
+        "app/billing/cancel.py",
+        "app/storage/orders.py"
+      ],
+      "tests": [
+        "tests/test_cancel.py"
+      ],
+      "relationships": [
+        {
+          "source": "app/api/orders.py",
+          "target": "app/billing/cancel.py",
+          "kind": "imports"
+        },
+        {
+          "source": "app/billing/cancel.py",
+          "target": "app/storage/orders.py",
+          "kind": "imports"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "category": "configuration",
+      "repository": "shop",
+      "task": "Assess tax_rate config/settings.json impact on checkout totals",
+      "sources": [
+        "config/settings.json",
+        "app/billing/totals.py",
+        "app/billing/checkout.py"
+      ],
+      "tests": [
+        "tests/test_totals.py",
+        "tests/test_checkout.py"
+      ],
+      "relationships": [
+        {
+          "source": "app/billing/checkout.py",
+          "target": "app/billing/totals.py",
+          "kind": "imports"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "category": "test-impact",
+      "repository": "shop",
+      "task": "Plan tests affected by inventory reserve_stock changes",
+      "sources": [
+        "app/inventory/reserve.py",
+        "app/billing/checkout.py"
+      ],
+      "tests": [
+        "tests/test_inventory.py",
+        "tests/test_checkout.py"
+      ],
+      "relationships": [
+        {
+          "source": "app/billing/checkout.py",
+          "target": "app/inventory/reserve.py",
+          "kind": "imports"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "category": "multi-component",
+      "repository": "shop",
+      "task": "Trace refund API and email notification dispatch",
+      "sources": [
+        "app/api/orders.py",
+        "app/billing/refund.py",
+        "app/notifications/email.py"
+      ],
+      "tests": [
+        "tests/test_refund.py"
+      ],
+      "relationships": [
+        {
+          "source": "app/billing/refund.py",
+          "target": "app/notifications/email.py",
+          "kind": "imports"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "category": "symbol",
+      "repository": "shop",
+      "task": "Locate verify_session in app/auth/tokens.py",
+      "sources": [
+        "app/auth/tokens.py"
+      ],
+      "tests": [
+        "tests/test_auth.py"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "t10",
+      "category": "unknown",
+      "repository": "lab",
+      "task": "Find parcel shipping delivery quote calculation",
+      "sources": [
+        "lab/shipping.py"
+      ],
+      "tests": [
+        "tests/test_shipping.py"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "t11",
+      "category": "configuration",
+      "repository": "lab",
+      "task": "Assess config/cache.toml cache capacity settings",
+      "sources": [
+        "config/cache.toml",
+        "lab/cache.py"
+      ],
+      "tests": [
+        "tests/test_cache.py"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "t12",
+      "category": "multi-component",
+      "repository": "lab",
+      "task": "Trace report_endpoint report aggregation and row reader",
+      "sources": [
+        "lab/api.py",
+        "lab/report.py",
+        "lab/reader.py"
+      ],
+      "tests": [
+        "tests/test_report.py"
+      ],
+      "relationships": [
+        {
+          "source": "lab/api.py",
+          "target": "lab/report.py",
+          "kind": "imports"
+        },
+        {
+          "source": "lab/report.py",
+          "target": "lab/reader.py",
+          "kind": "imports"
+        }
+      ]
+    }
+  ]
+}
