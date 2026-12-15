@@ -49,7 +49,9 @@ Key capabilities:
 - Repository memory
 - Caller, dependency, and impact analysis
 - Bounded, change-aware test-impact analysis
-- MCP support
+- Multi-language support: Python, JavaScript, TypeScript, JSX/TSX, Go, Kotlin, Java, and C# (in `2.0.0b15` candidate), plus JSON, JSONL, YAML/YML, TOML, XML, Maven/Gradle, and .NET project metadata
+- Packaged worker preflight (`python -m repomind.worker_preflight`) and scoped discovery (`python -m repomind.worker_discovery`) supporting approved `2.0.0b14` and `2.0.0b15` installations
+- MCP support (`12` `atlas_*` tools via `lehraz-atlas mcp` and `12` `repomind_*` tools via `repomind mcp`)
 - No cloud upload required
 
 Lehraz Atlas Free's core analysis runs locally. During normal analysis, Lehraz Atlas Free itself does not execute
