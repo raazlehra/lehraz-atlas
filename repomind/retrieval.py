@@ -566,6 +566,15 @@ class ContextRetriever:
                 "kotlin-resource",
                 "kotlin-gradle-module",
                 "kotlin-gradle-project",
+                "java-import",
+                "java-reference",
+                "java-maven-module",
+                "java-maven-parent",
+                "java-maven-project",
+                "java-gradle-module",
+                "java-gradle-project",
+                "java-module-requires",
+                "java-kotlin-interop",
             }
         ]
 

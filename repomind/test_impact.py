@@ -20,6 +20,7 @@ from repomind.config_analysis import is_config_path
 from repomind.database import IndexDatabase
 from repomind.git import _run_git, passive_git_command, passive_git_environment
 from repomind.go_analysis import load_go_analysis
+from repomind.java_analysis import load_java_analysis
 from repomind.kotlin_analysis import load_kotlin_analysis
 from repomind.parsers.go import is_go_path
 from repomind.scanner import classify_file, is_executable_test_path
@@ -480,6 +481,21 @@ def analyze_test_impact(
             info = kotlin_analysis.get("files", {}).get(str(item["path"]), {})
             warnings.extend("Kotlin: "+str(note) for note in info.get("limitations", []))
 
+    java_selected = [item for item in changed if str(item["path"]).endswith(".java") or Path(str(item["path"])).name == "pom.xml"]
+    java_analysis = load_java_analysis(database) if java_selected else {}
+    if java_selected:
+        java_supported = all(java_analysis.get("files", {}).get(str(item["path"]), {}).get("supported", False) for item in java_selected) and not java_analysis.get("truncated", True)
+        java_runner = any(java_analysis.get("files", {}).get(str(item["path"]), {}).get("runner_supported", False) for item in java_selected)
+        capabilities["by_language"]["java"] = {"dependency_graph_supported": java_supported, "test_selection_supported": java_supported, "runner_supported": java_runner}
+        capabilities["dependency_graph_supported"] = capabilities["dependency_graph_supported"] and java_supported
+        capabilities["test_selection_supported"] = capabilities["test_selection_supported"] and java_supported
+        capabilities["runner_supported"] = capabilities["runner_supported"] and java_runner
+        warnings.append("Java recommendations use bounded local static evidence; compiler resolution, overload/reflection, annotation processors and runtime coverage are unknown. No commands execute.")
+        evidence.append({"kind": "java-local-analysis", "detail": java_analysis.get("scope", "Java evidence unavailable"), "limitations": java_analysis.get("notes", []), "commands_executed": False})
+        for item in java_selected:
+            info = java_analysis.get("files", {}).get(str(item["path"]), {})
+            warnings.extend("Java: " + str(note) for note in info.get("limitations", []))
+
     any_truncation = bool(
         graph_stats.truncated
         or area_stats["truncated"]
@@ -489,6 +505,7 @@ def analyze_test_impact(
         or budget.reasons
         or (has_go and go_analysis.get("truncated"))
         or (kotlin_selected and kotlin_analysis.get("truncated"))
+        or (java_selected and java_analysis.get("truncated"))
     )
     if has_go:
         evidence.append({"kind": "go-local-package-analysis", "detail": go_analysis.get("scope", "Local Go evidence is unavailable"),
@@ -750,6 +767,9 @@ def detect_test_commands(
             break
 
     for item in _gradle_commands(paths, test_paths, targeted_paths):
+        if not _append_command_candidate(commands, item, budget):
+            break
+    for item in _maven_commands(paths, test_paths, targeted_paths):
         if not _append_command_candidate(commands, item, budget):
             break
     for item in _maestro_commands(paths, test_paths, targeted_paths):
@@ -2105,7 +2125,7 @@ def _relevant_tests(
                         },
                         evidence_store,
                     )
-        if changed_item.get("language") in {"go", "kotlin"}:
+        if changed_item.get("language") in {"go", "kotlin", "java"}:
             continue
         for test_path in test_paths:
             if evidence_store.exhausted:
@@ -2657,6 +2677,36 @@ def _command(
         "related_tests": related_tests,
         "reason": reason,
     }
+
+
+def _maven_commands(
+    paths: set[str], test_paths: set[str], relevant_paths: set[str]
+) -> list[dict[str, Any]]:
+    poms = sorted(p for p in paths if Path(p).name == "pom.xml")
+    if not poms:
+        return []
+    if "mvnw.cmd" in paths:
+        executable = "mvnw.cmd"
+    elif "mvnw" in paths:
+        executable = "./mvnw"
+    else:
+        executable = "mvn"
+    maven_tests = sorted(
+        p for p in test_paths if Path(p).suffix.lower() in {".java", ".kt"}
+    )
+    selected = sorted(set(maven_tests) & relevant_paths)
+    if not maven_tests and not selected:
+        return []
+    return [
+        _command(
+            "maven",
+            "broad",
+            [executable, "test"],
+            ".",
+            selected or maven_tests,
+            "Recommend the existing Maven unit-test goal only; no Maven command or build script is executed.",
+        )
+    ]
 
 
 def _gradle_commands(
