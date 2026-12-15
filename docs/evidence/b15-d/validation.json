@@ -1,0 +1,58 @@
+{
+  "schema": "atlas.b15-d-validation.v1",
+  "date": "2026-12-15",
+  "base_commit": "c7bd0e5d893e17c7003d7d23bc7e9cf68b7eec69",
+  "real_repository_qualification": [
+    {
+      "name": "spring-petclinic",
+      "commit": "3be767b4d6ebde5e331302c546d31a3e6884737c",
+      "indexed_files": 91,
+      "parse_errors": 2,
+      "fresh_reparsed_files": 0,
+      "truncated": false,
+      "symbols_found": {"OwnerController": 2, "Owner": 1, "OwnerRepository": 1},
+      "expected_dependency_hits": [
+        "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+        "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java"
+      ],
+      "missing_expected_dependencies": [],
+      "expected_test_hits": [
+        "src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java"
+      ],
+      "missing_expected_tests": [],
+      "source_in_context": true,
+      "commands_executed": false,
+      "recommended_commands": [["gradle", "test"], ["mvn", "test"]]
+    },
+    {
+      "name": "commons-lang-full-scope",
+      "commit": "59ab5996de563d1dff4f5aaf41ae312b6852de23",
+      "indexed_files": 707,
+      "references": 98200,
+      "truncated": true,
+      "dependencies_promoted": 0,
+      "note": "Exceeded unchanged 40,000-record topology budget; graph promotion withheld."
+    },
+    {
+      "name": "commons-lang-time-case",
+      "commit": "59ab5996de563d1dff4f5aaf41ae312b6852de23",
+      "indexed_files": 45,
+      "parse_errors": 0,
+      "fresh_reparsed_files": 0,
+      "truncated": false,
+      "symbols_found": {"FastDateFormat": 3, "FastDateParser": 3, "FastDatePrinter": 2},
+      "expected_dependency_hits": [
+        "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+        "src/main/java/org/apache/commons/lang3/time/FastDatePrinter.java"
+      ],
+      "missing_expected_dependencies": [],
+      "expected_test_hits": [
+        "src/test/java/org/apache/commons/lang3/time/FastDateFormatTest.java"
+      ],
+      "missing_expected_tests": [],
+      "source_in_context": true,
+      "commands_executed": false,
+      "recommended_commands": [["mvn", "test"]]
+    }
+  ]
+}

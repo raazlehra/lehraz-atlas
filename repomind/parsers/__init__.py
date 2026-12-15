@@ -7,6 +7,7 @@ from repomind.parsers.base import StructuralParser
 from repomind.parsers.config import CONFIG_INTELLIGENCE_EXTENSIONS, ConfigParser
 from repomind.parsers.fallback import FallbackParser, PlainTextParser
 from repomind.parsers.go import GoManifestParser, GoParser
+from repomind.parsers.java import POM_NAMES, JavaParser
 from repomind.parsers.javascript import JavaScriptParser
 from repomind.parsers.kotlin import GRADLE_NAMES, KotlinParser
 from repomind.parsers.python import PythonParser
@@ -21,6 +22,7 @@ class ParserRegistry:
             FallbackParser(),
             GoParser(),
             KotlinParser(),
+            JavaParser(),
             PlainTextParser(),
         ]
         self._by_language: dict[str, StructuralParser] = {}
@@ -40,6 +42,7 @@ class ParserRegistry:
         self._go_manifest = GoManifestParser()
         self._config = ConfigParser()
         self._kotlin = KotlinParser()
+        self._java = JavaParser()
 
     @property
     def supported_languages(self) -> tuple[str, ...]:
@@ -62,6 +65,8 @@ class ParserRegistry:
             return ParseResult(parse_error=f"Unable to read: {exc}")
         if path.name in GRADLE_NAMES:
             parser: StructuralParser = self._kotlin
+        elif path.name in POM_NAMES:
+            parser = self._java
         elif path.name in {"go.mod", "go.work"}:
             parser = self._go_manifest
         elif path.suffix.lower() in CONFIG_INTELLIGENCE_EXTENSIONS:
