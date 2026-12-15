@@ -54,8 +54,10 @@ def permits(path, rules):
                for rule in rules)
 
 
-def is_test(path):
-    return "tests" in Path(path).parts or Path(path).name.startswith("test_")
+def is_test(path, root=None):
+    from repomind.scanner import is_executable_test_path
+
+    return is_executable_test_path(str(path), root=root)
 
 
 @dataclass(frozen=True)
@@ -229,8 +231,8 @@ class DiscoveryWorker:
             if not self.tracked:
                 raise Blocked("Approved scope contains no regular tracked source")
             selected = []
-            hinted = [p for p in re.findall(r"[\w./-]+\.(?:py|ts|tsx|js|go|json|toml|yaml|yml)", request.task)
-                      if p in self.tracked and not is_test(p)]
+            hinted = [p for p in re.findall(r"[\w./-]+\.(?:py|ts|tsx|js|go|kt|kts|java|cs|csproj|sln|slnx|xml|json|toml|yaml|yml)", request.task)
+                      if p in self.tracked and not is_test(p, root=self.root)]
             simple = len(hinted) == 1 and bool(re.search(r"\b(locate|find|lookup|show)\b", request.task, re.I)) and not re.search(r"\b(trace|impact|flow|dependencies|tests)\b", request.task, re.I)
             used = "git" if route == "git" or route == "hybrid" and simple else "atlas"
             result.update(binding={"repository": str(self.root), "commit": request.commit,
@@ -275,8 +277,8 @@ class DiscoveryWorker:
                 lexical = self.git_candidates(request.task)
                 selected = list(dict.fromkeys([*hinted, *lexical, *selected]))
             selected = list(dict.fromkeys(selected))
-            all_sources = [p for p in selected if not is_test(p)]
-            all_tests = [p for p in selected if is_test(p)]
+            all_sources = [p for p in selected if not is_test(p, root=self.root)]
+            all_tests = [p for p in selected if is_test(p, root=self.root)]
             if len(all_sources) > 6 or len(all_tests) > 6:
                 result["truncated"].append("candidate_selection_limit")
             sources, tests = all_sources[:6], all_tests[:6]
@@ -312,14 +314,14 @@ class DiscoveryWorker:
                     tests += [row["file"] for row in impact.get("tests_likely_affected", []) if row.get("file") in self.tracked]
                     impact_tests = await self.query("test_impact", changed_files=sources[:2], max_output_bytes=80_000)
                     tests += [row["file"] for row in impact_tests.get("existing_tests", []) if row.get("file") in self.tracked]
-                    if impact_tests.get("analysis_status") != "complete":
+                    if impact_tests.get("analysis_status") != "complete" or (impact_tests.get("capabilities") or {}).get("dependency_graph_supported") is False:
                         result["truncated"].append("test_impact_incomplete")
                     result["freshness"] = impact_tests.get("freshness", {}).get("status", result["freshness"])
                 except (Blocked, OSError, TimeoutError, ValueError) as exc:
                     result["unsupported"].append("deeper_analysis:"+type(exc).__name__)
             self.check_git()
             result["sources"] = [{"path": p, "blob": self.tracked[p]} for p in sources]
-            result["tests"] = [{"path": p, "blob": self.tracked[p]} for p in dict.fromkeys(tests) if p in self.tracked and is_test(p)][:8]
+            result["tests"] = [{"path": p, "blob": self.tracked[p]} for p in dict.fromkeys(tests) if p in self.tracked and is_test(p, root=self.root)][:8]
             symbols = list({(s["file"],s["name"]): s for s in self.symbols}.values())
             relationships = list({(r["source"],r["target"],r["kind"]): r for r in self.relationships}.values())
             if len(symbols) > 12 or len(relationships) > 24 or len(set(tests)) > 8:
@@ -418,7 +420,31 @@ class DiscoveryWorker:
         self.record("git_blob", {"path": path, "blob": self.tracked[path]},
                     {"content_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)})
         if not path.endswith(".py"):
-            result["unsupported"].append("symbol_projection:"+Path(path).suffix)
+            from repomind.parsers import ParserRegistry
+            from repomind.scanner import classify_file
+
+            classified = classify_file(path, root=self.root)
+            if classified is None:
+                result["unsupported"].append("symbol_projection:" + Path(path).suffix)
+                return
+            language, _, _ = classified
+            registry = ParserRegistry()
+            parser = registry._by_language.get(language)
+            if parser is None:
+                result["unsupported"].append("symbol_projection:"+Path(path).suffix)
+                return
+            try:
+                parsed = parser.parse(self.root/path, path, raw.decode("utf-8", errors="replace"))
+            except (RecursionError, MemoryError, ValueError):
+                result["unsupported"].append(f"{language}_parse:{path}")
+                return
+            if parsed.parse_error:
+                result["unsupported"].append(f"{language}_parse:{path}")
+                return
+            for sym in parsed.symbols[:24]:
+                self.symbols.append({"name": sym.name, "file": path, "line": sym.line_start, "via": f"git_{language}"})
+            if not parsed.symbols:
+                result["unsupported"].append("symbol_projection:"+Path(path).suffix)
             return
         try:
             tree = ast.parse(raw)
