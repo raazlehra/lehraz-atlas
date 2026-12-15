@@ -575,6 +575,10 @@ class ContextRetriever:
                 "java-gradle-project",
                 "java-module-requires",
                 "java-kotlin-interop",
+                "csharp-import",
+                "csharp-reference",
+                "csharp-project-ref",
+                "csharp-sln-project",
             }
         ]
 
