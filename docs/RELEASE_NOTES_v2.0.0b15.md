@@ -18,4 +18,9 @@
 
 ## Known Limitations
 
-Static declaration/reference analysis only; no compiler/type-checker semantics, overload resolution, runtime call graphs, reflection, source generators, build-script evaluation, or runtime test coverage are claimed.
+- **Bounded static analysis only:** No compiler/type-checker semantics, overload resolution, runtime call graphs, reflection, source generators, build-script evaluation, or runtime test coverage are claimed.
+- **Large-repository topology limits:** Repositories exceeding the unchanged 40,000-record topology budget (e.g. full `kotlinx.coroutines`, full `commons-lang`, full `Humanizer`) withhold graph promotion and mark `truncated: true`; bounded subsets qualify cleanly.
+- **C# extension-method attribution:** Extension-method calls on receiver values without explicit static class references (e.g. `Dapper` / `Humanizer` extension methods) do not link to tests without Roslyn type inference.
+- **Static test relevance:** Recommended `mvn`, `gradle`, and `dotnet test` commands are data-only and never executed.
+- **Local Windows qualification:** Hosted Windows/Linux CI covers the full matrix; local Windows runs may skip or hit `MAX_PATH` on deeply nested parametrized `go_intelligence` temp paths.
+- **No provider quota savings claimed:** No provider token or quota savings are claimed.
