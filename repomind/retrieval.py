@@ -561,6 +561,11 @@ class ContextRetriever:
                 "config-schema",
                 "config-reader",
                 "fixture-reference",
+                "kotlin-import",
+                "kotlin-reference",
+                "kotlin-resource",
+                "kotlin-gradle-module",
+                "kotlin-gradle-project",
             }
         ]
 

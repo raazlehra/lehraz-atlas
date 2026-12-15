@@ -56,6 +56,7 @@ def detect_architecture(root: Path, indexed_paths: Iterable[str]) -> list[Archit
         facts.append(_fact("language", "TypeScript", "*.ts/*.tsx"))
     for extension, name in (
         (".go", "Go"),
+        (".kt", "Kotlin"),
         (".rs", "Rust"),
         (".java", "Java"),
         (".cs", "C#"),
@@ -87,7 +88,7 @@ def detect_architecture(root: Path, indexed_paths: Iterable[str]) -> list[Archit
                     {"spring-boot": ("backend", "Spring Boot"), "junit": ("testing", "JUnit")},
                 )
             )
-        elif name in {"build.gradle", "settings.gradle"}:
+        elif name in {"build.gradle", "settings.gradle", "build.gradle.kts", "settings.gradle.kts"}:
             facts.append(_fact("build", "Gradle", relative))
         elif name == "Dockerfile":
             facts.append(_fact("deployment", "Docker", relative))

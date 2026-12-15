@@ -74,6 +74,9 @@ def dependencies(database: IndexDatabase, target: str) -> dict[str, Any]:
     files, symbols = _resolve_target(database, target)
     if not files and not symbols:
         return {"query": target, "dependencies": []}
+    # Kotlin edges are intentionally file-level; preserve that scope for symbol navigation.
+    if not files and symbols and all(str(row["path"]).endswith(".kt") for row in symbols):
+        files = _files_by_ids(database, {int(row["file_id"]) for row in symbols})
     conditions: list[str] = []
     values: list[int] = []
     if files:
@@ -139,7 +142,7 @@ def impact(database: IndexDatabase, target: str) -> dict[str, Any]:
     if containing_file_ids:
         conditions.append(
             f"(d.target_file_id IN ({','.join('?' for _ in containing_file_ids)}) "
-            "AND d.kind IN ('imports', 'test-target'))"
+            "AND d.kind IN ('imports', 'test-target', 'kotlin-import', 'kotlin-reference'))"
         )
         values.extend(sorted(containing_file_ids))
     direct_rows = list(

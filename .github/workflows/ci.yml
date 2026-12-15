@@ -46,11 +46,11 @@ jobs:
           atlas = bins / ("lehraz-atlas.exe" if os.name == "nt" else "lehraz-atlas")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
               env.write(f"ATLAS_EXE={atlas}\nPREFLIGHT_PYTHON={python}\n")
-      - name: Qualify installed b14 and worker boundaries
+      - name: Qualify worker boundaries and candidate Kotlin analysis
         shell: python
         run: |
           import os, subprocess
-          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "tests/test_worker_discovery.py", "tests/test_worker_discovery_regressions.py", "-ra"], check=True)
+          subprocess.run([os.environ["PREFLIGHT_PYTHON"], "-m", "pytest", "scripts/test_atlas_worker_preflight.py", "tests/test_worker_preflight_bounds.py", "tests/test_worker_discovery.py", "tests/test_worker_discovery_regressions.py", "tests/test_kotlin_intelligence.py", "tests/test_kotlin_additional.py", "-ra"], check=True)
 
       - name: Evaluate twelve fixed synthetic discovery tasks
         shell: python
