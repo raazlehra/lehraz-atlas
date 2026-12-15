@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from pathlib import PurePosixPath
 
 from repomind.config_analysis import ConfigTopology
+from repomind.csharp_analysis import CSharpTopology
 from repomind.database import IndexDatabase
 from repomind.go_analysis import GoTopology
 from repomind.java_analysis import JavaTopology
@@ -45,7 +46,7 @@ def rebuild_dependency_graph(database: IndexDatabase) -> None:
            FROM imports JOIN files ON files.id = imports.file_id"""
     ):
         source_id = int(imported["file_id"])
-        if imported["source_language"] in {"go", "kotlin", "java"}:
+        if imported["source_language"] in {"go", "kotlin", "java", "csharp"}:
             # A package can contain many files; resolved_file_id cannot represent it.
             continue
         target_id = _resolve_module(
@@ -85,7 +86,7 @@ def rebuild_dependency_graph(database: IndexDatabase) -> None:
                 f"test import:{imported['module']}",
             )
 
-    symbols = list(connection.execute("SELECT id, file_id, name, qualified_name FROM symbols WHERE file_id IN (SELECT id FROM files WHERE language NOT IN ('kotlin', 'java'))"))
+    symbols = list(connection.execute("SELECT id, file_id, name, qualified_name FROM symbols WHERE file_id IN (SELECT id FROM files WHERE language NOT IN ('kotlin', 'java', 'csharp'))"))
     by_exact: dict[str, list[sqlite3.Row]] = {}
     by_name: dict[str, list[sqlite3.Row]] = {}
     for symbol in symbols:
@@ -94,7 +95,7 @@ def rebuild_dependency_graph(database: IndexDatabase) -> None:
 
     for reference in connection.execute('SELECT * FROM "references"'):
         ref_kind = str(reference["kind"])
-        if ref_kind.startswith(("go-", "config-", "kotlin-", "java-")):
+        if ref_kind.startswith(("go-", "config-", "kotlin-", "java-", "csharp-")):
             continue
         source_file_id = int(reference["file_id"])
         target_text = str(reference["target"])
@@ -165,6 +166,12 @@ def rebuild_dependency_graph(database: IndexDatabase) -> None:
     for source_id, target_id, src_sym_id, tgt_sym_id, kind, confidence, evidence in java_edges:
         _insert_dependency(connection, source_id, target_id, src_sym_id, tgt_sym_id, kind, confidence, evidence)
     java.save(len(java_edges))
+
+    csharp = CSharpTopology(database)
+    csharp_edges = csharp.edges()
+    for source_id, target_id, src_sym_id, tgt_sym_id, kind, confidence, evidence in csharp_edges:
+        _insert_dependency(connection, source_id, target_id, src_sym_id, tgt_sym_id, kind, confidence, evidence)
+    csharp.save(len(csharp_edges))
 
     config_topology = ConfigTopology(database)
     config_edges = config_topology.edges()

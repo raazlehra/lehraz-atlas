@@ -17,6 +17,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Literal
 
 from repomind.config_analysis import is_config_path
+from repomind.csharp_analysis import load_csharp_analysis
 from repomind.database import IndexDatabase
 from repomind.git import _run_git, passive_git_command, passive_git_environment
 from repomind.go_analysis import load_go_analysis
@@ -496,6 +497,21 @@ def analyze_test_impact(
             info = java_analysis.get("files", {}).get(str(item["path"]), {})
             warnings.extend("Java: " + str(note) for note in info.get("limitations", []))
 
+    csharp_selected = [item for item in changed if str(item["path"]).endswith(".cs") or str(item["path"]).lower().endswith((".csproj", ".sln", ".slnx"))]
+    csharp_analysis = load_csharp_analysis(database) if csharp_selected else {}
+    if csharp_selected:
+        csharp_supported = all(csharp_analysis.get("files", {}).get(str(item["path"]), {}).get("supported", False) for item in csharp_selected) and not csharp_analysis.get("truncated", True)
+        csharp_runner = any(csharp_analysis.get("files", {}).get(str(item["path"]), {}).get("runner_supported", False) for item in csharp_selected)
+        capabilities["by_language"]["csharp"] = {"dependency_graph_supported": csharp_supported, "test_selection_supported": csharp_supported, "runner_supported": csharp_runner}
+        capabilities["dependency_graph_supported"] = capabilities["dependency_graph_supported"] and csharp_supported
+        capabilities["test_selection_supported"] = capabilities["test_selection_supported"] and csharp_supported
+        capabilities["runner_supported"] = capabilities["runner_supported"] and csharp_runner
+        warnings.append("C# recommendations use bounded local static evidence; Roslyn compilation, MSBuild targets, source generators, reflection and runtime coverage are unknown. No commands execute.")
+        evidence.append({"kind": "csharp-local-analysis", "detail": csharp_analysis.get("scope", "C# evidence unavailable"), "limitations": csharp_analysis.get("notes", []), "commands_executed": False})
+        for item in csharp_selected:
+            info = csharp_analysis.get("files", {}).get(str(item["path"]), {})
+            warnings.extend("C#: " + str(note) for note in info.get("limitations", []))
+
     any_truncation = bool(
         graph_stats.truncated
         or area_stats["truncated"]
@@ -506,6 +522,7 @@ def analyze_test_impact(
         or (has_go and go_analysis.get("truncated"))
         or (kotlin_selected and kotlin_analysis.get("truncated"))
         or (java_selected and java_analysis.get("truncated"))
+        or (csharp_selected and csharp_analysis.get("truncated"))
     )
     if has_go:
         evidence.append({"kind": "go-local-package-analysis", "detail": go_analysis.get("scope", "Local Go evidence is unavailable"),
@@ -770,6 +787,9 @@ def detect_test_commands(
         if not _append_command_candidate(commands, item, budget):
             break
     for item in _maven_commands(paths, test_paths, targeted_paths):
+        if not _append_command_candidate(commands, item, budget):
+            break
+    for item in _dotnet_commands(paths, test_paths, targeted_paths):
         if not _append_command_candidate(commands, item, budget):
             break
     for item in _maestro_commands(paths, test_paths, targeted_paths):
@@ -2125,7 +2145,7 @@ def _relevant_tests(
                         },
                         evidence_store,
                     )
-        if changed_item.get("language") in {"go", "kotlin", "java"}:
+        if changed_item.get("language") in {"go", "kotlin", "java", "csharp"}:
             continue
         for test_path in test_paths:
             if evidence_store.exhausted:
@@ -2677,6 +2697,30 @@ def _command(
         "related_tests": related_tests,
         "reason": reason,
     }
+
+
+def _dotnet_commands(
+    paths: set[str], test_paths: set[str], relevant_paths: set[str]
+) -> list[dict[str, Any]]:
+    targets = sorted(p for p in paths if p.lower().endswith((".sln", ".slnx", ".csproj")))
+    if not targets:
+        return []
+    dotnet_tests = sorted(p for p in test_paths if p.lower().endswith(".cs"))
+    selected = sorted(set(dotnet_tests) & relevant_paths)
+    if not dotnet_tests and not selected:
+        return []
+    slns = [p for p in targets if p.lower().endswith((".sln", ".slnx"))]
+    cmd_target = slns[0] if slns else targets[0]
+    return [
+        _command(
+            "dotnet",
+            "broad",
+            ["dotnet", "test", cmd_target],
+            ".",
+            selected or dotnet_tests,
+            "Recommend dotnet test only; no dotnet build, restore, or test command is executed.",
+        )
+    ]
 
 
 def _maven_commands(

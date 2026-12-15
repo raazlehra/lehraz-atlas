@@ -5,6 +5,7 @@ from pathlib import Path
 from repomind.models import ParseResult
 from repomind.parsers.base import StructuralParser
 from repomind.parsers.config import CONFIG_INTELLIGENCE_EXTENSIONS, ConfigParser
+from repomind.parsers.csharp import CSharpParser, is_dotnet_project_path
 from repomind.parsers.fallback import FallbackParser, PlainTextParser
 from repomind.parsers.go import GoManifestParser, GoParser
 from repomind.parsers.java import POM_NAMES, JavaParser
@@ -23,6 +24,7 @@ class ParserRegistry:
             GoParser(),
             KotlinParser(),
             JavaParser(),
+            CSharpParser(),
             PlainTextParser(),
         ]
         self._by_language: dict[str, StructuralParser] = {}
@@ -43,6 +45,7 @@ class ParserRegistry:
         self._config = ConfigParser()
         self._kotlin = KotlinParser()
         self._java = JavaParser()
+        self._csharp = CSharpParser()
 
     @property
     def supported_languages(self) -> tuple[str, ...]:
@@ -67,6 +70,8 @@ class ParserRegistry:
             parser: StructuralParser = self._kotlin
         elif path.name in POM_NAMES:
             parser = self._java
+        elif is_dotnet_project_path(relative_path):
+            parser = self._csharp
         elif path.name in {"go.mod", "go.work"}:
             parser = self._go_manifest
         elif path.suffix.lower() in CONFIG_INTELLIGENCE_EXTENSIONS:

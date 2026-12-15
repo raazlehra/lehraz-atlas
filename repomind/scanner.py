@@ -74,6 +74,17 @@ def _has_java_test_annotation(path: Path) -> bool:
         return False
 
 
+def _has_csharp_test_annotation(path: Path) -> bool:
+    from repomind.parsers.csharp import MAX_SOURCE, CSharpParser
+    try:
+        if any(_is_symlink_or_junction(p) for p in (path, *path.parents)) or path.stat().st_size > MAX_SOURCE:
+            return False
+        result = CSharpParser().parse(path, path.name, path.read_text(encoding="utf-8-sig", errors="replace"))
+        return any(r.kind == "csharp-test-annotation" for r in result.edges)
+    except OSError:
+        return False
+
+
 SOURCE_EXTENSIONS: dict[str, str] = {
     ".py": "python",
     ".pyi": "python",
@@ -116,6 +127,11 @@ CONFIG_EXTENSIONS = {
     ".cfg",
     ".xml",
     ".properties",
+    ".csproj",
+    ".sln",
+    ".slnx",
+    ".props",
+    ".targets",
 }
 DOC_EXTENSIONS = {".md", ".mdx", ".rst", ".adoc"}
 SPECIAL_CONFIGS = {
@@ -198,6 +214,7 @@ def is_executable_test_path(relative: str, root: Path | None = None) -> bool:
             or stem.endswith(("test", "tests", "testcase"))
             or suffix == ".kt" and root is not None and _has_kotlin_test_annotation(root / path)
             or suffix == ".java" and root is not None and _has_java_test_annotation(root / path)
+            or suffix == ".cs" and root is not None and _has_csharp_test_annotation(root / path)
         )
     if suffix == ".go":
         return name.endswith("_test.go")

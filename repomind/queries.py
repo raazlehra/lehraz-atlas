@@ -75,7 +75,7 @@ def dependencies(database: IndexDatabase, target: str) -> dict[str, Any]:
     if not files and not symbols:
         return {"query": target, "dependencies": []}
     # Kotlin and Java symbol dependencies fall back to file-level navigation when no symbol-level edge exists.
-    if not files and symbols and all(str(row["path"]).endswith((".kt", ".java")) for row in symbols):
+    if not files and symbols and all(str(row["path"]).endswith((".kt", ".java", ".cs")) for row in symbols):
         files = _files_by_ids(database, {int(row["file_id"]) for row in symbols})
     conditions: list[str] = []
     values: list[int] = []
@@ -142,7 +142,7 @@ def impact(database: IndexDatabase, target: str) -> dict[str, Any]:
     if containing_file_ids:
         conditions.append(
             f"(d.target_file_id IN ({','.join('?' for _ in containing_file_ids)}) "
-            "AND d.kind IN ('imports', 'test-target', 'kotlin-import', 'kotlin-reference', 'java-import', 'java-reference', 'java-kotlin-interop'))"
+            "AND d.kind IN ('imports', 'test-target', 'kotlin-import', 'kotlin-reference', 'java-import', 'java-reference', 'java-kotlin-interop', 'csharp-import', 'csharp-reference'))"
         )
         values.extend(sorted(containing_file_ids))
     direct_rows = list(

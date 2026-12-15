@@ -1,0 +1,35 @@
+{
+  "schema": "atlas.b15-e-validation.v1",
+  "date": "2026-12-15",
+  "base_commit": "1dc62d224cb713efb9ec1a8464404948f9d58bbd",
+  "real_repository_qualification": [
+    {
+      "name": "Dapper",
+      "commit": "050288cf5c186af282848fbe760322c25de9a9ae",
+      "indexed_files": 203,
+      "parse_errors": 0,
+      "fresh_reparsed_files": 0,
+      "truncated": false,
+      "symbols_found": {"CommandDefinition": 3, "CommandFlags": 1, "DbString": 3},
+      "expected_dependency_hits": ["Dapper/CommandFlags.cs"],
+      "missing_expected_dependencies": [],
+      "source_in_context": true,
+      "commands_executed": false,
+      "recommended_commands": [["dotnet", "test", "Dapper.slnx"]]
+    },
+    {
+      "name": "Humanizer",
+      "commit": "0f2420becbd59ea41c8f0d8725659f1da5a1260f",
+      "indexed_files": 2682,
+      "parse_errors": 11,
+      "fresh_reparsed_files": 0,
+      "references": 84444,
+      "truncated": true,
+      "symbols_found": {"CasingExtensions": 1, "EnumDehumanizeExtensions": 1},
+      "source_in_context": true,
+      "commands_executed": false,
+      "recommended_commands": [["dotnet", "test", "Humanizer.slnx"], ["npm", "--prefix", "website", "run", "test:e2e"]],
+      "note": "Full repository exceeded unchanged 40,000-record topology budget; C# graph promotion withheld."
+    }
+  ]
+}
